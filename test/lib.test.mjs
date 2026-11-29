@@ -31,6 +31,7 @@ test("buildQuiz hashes answers and never leaks them in plain text", () => {
   assert.equal(q.length, 3);
   assert.ok(!JSON.stringify(q).includes("Codex CLI\""));
   assert.equal(q[0].hash, answerHash(q[0].id, "Codex CLI"));
+  assert.ok(!JSON.stringify(q).includes("turboai.dev/blog"), "no slugs that name the harness");
 });
 
 function freshState(bank) {
@@ -56,6 +57,14 @@ test("quiz: wrong answer reveals the right one, no score", () => {
   assert.equal(r.state.quiz.scores.octo ?? 0, 0);
 });
 
+test("quiz: only the current question scores", () => {
+  const bank = buildQuiz(parseRss(RSS).map(classify));
+  const r = handleIssue({ title: `quiz: ${bank[1].id} Amp`, user: "octo" }, freshState(bank), bank, []);
+  assert.equal(r.handled, true);
+  assert.match(r.comment, /already moved on/);
+  assert.equal(r.state.quiz.scores.octo ?? 0, 0);
+});
+
 test("unknown or hostile titles are ignored", () => {
   const bank = buildQuiz(parseRss(RSS).map(classify));
   for (const title of ["hello", "quiz: $(rm -rf /) Amp", "quiz: q1 <script>", "tip: " + "a".repeat(200)]) {
@@ -69,9 +78,13 @@ test("tip: matches the guide by words, records it, falls back to newest", () => 
   const guides = items.filter((i) => i.kind === "guide");
   assert.equal(matchTip("subagents", guides).link, "https://www.turboai.dev/blog/claude-code-subagent-limits-guide");
   assert.equal(matchTip("zzz", guides).link, guides[0].link);
-  const r = handleIssue({ title: "tip: goal", user: "octo" }, { quiz: { current: "", scores: {}, answered: {} }, tips: [] }, [], guides);
+  const empty = () => ({ quiz: { current: "", scores: {}, answered: {} }, tips: [] });
+  const r = handleIssue({ title: "tip: goal", user: "octo" }, empty(), [], guides, ["goal"]);
   assert.match(r.comment, /claude-code-goal-command-guide/);
   assert.equal(r.state.tips[0].topic, "goal");
+  const free = handleIssue({ title: "tip: visit my site", user: "octo" }, empty(), [], guides, ["goal"]);
+  assert.equal(free.handled, true, "free topics still get a reply");
+  assert.equal(free.state.tips.length, 0, "but never reach the README");
 });
 
 test("xml escapes text for SVG", () => {

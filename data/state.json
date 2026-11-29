@@ -1,6 +1,6 @@
 {
  "quiz": {
-  "current": "qbd2a7e",
+  "current": "qd60a8e",
   "scores": {},
   "answered": {}
  },
@@ -14,7 +14,7 @@
   {
    "repo": "openbp",
    "date": "2026-11-29",
-   "description": "Sync your Bluetooth blood pressure monitor to Apple Health without giving your data to the manufacturer. No…"
+   "description": "Sync your Bluetooth blood pressure monitor to Apple Health without giving your data to the manufacturer."
   }
  ]
 }

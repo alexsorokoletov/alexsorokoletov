@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-29T03:46:35.730Z",
+ "fetched": "2026-11-29T03:48:25.919Z",
  "guides": [
   {
    "title": "Claude Code \"Held message from another session\": the Always deliver prompt",
@@ -134,142 +134,119 @@
  ],
  "bank": [
   {
-   "id": "qbd2a7e",
+   "id": "qd60a8e",
    "clue": "keep your selected model through fallback, cancel, and rewind",
-   "link": "https://www.turboai.dev/blog/gemini-cli-v0-68-0",
-   "hash": "4f2b9b31d56ab643"
+   "hash": "80d11ffa1e4fe162"
   },
   {
-   "id": "q100e6c",
+   "id": "q2c3288",
    "clue": "configurable API timeout, /stats heatmap, standalone theme files",
-   "link": "https://www.turboai.dev/blog/gemini-cli-v0-69-0",
-   "hash": "2fb56d02f56174ec"
+   "hash": "75c67956be777e0c"
   },
   {
-   "id": "qb842c8",
+   "id": "qb32882",
    "clue": "shell command policy matching, worktree-safe auth restarts",
-   "link": "https://www.turboai.dev/blog/gemini-cli-v0-70-0",
-   "hash": "439beb4a482c36bc"
+   "hash": "61af9b583bf54a51"
   },
   {
-   "id": "qc792db",
+   "id": "q1ac03a",
    "clue": "bearer-token auth for the A2A server",
-   "link": "https://www.turboai.dev/blog/gemini-cli-v0-71-1",
-   "hash": "922d4b3b1bc07bc7"
+   "hash": "a63b7764b373e249"
   },
   {
-   "id": "q28d00e",
+   "id": "qe25646",
    "clue": "desktop browser, automations, background subagents",
-   "link": "https://www.turboai.dev/blog/opencode-2-v2-4-2",
-   "hash": "b29399c92f3f2265"
+   "hash": "db82d03186609b30"
   },
   {
-   "id": "q7a4ee1",
+   "id": "qd58046",
    "clue": "desktop 2.0 upgrade and fixes for image-heavy sessions",
-   "link": "https://www.turboai.dev/blog/opencode-v1-19-6",
-   "hash": "010a2cf15fc44c78"
+   "hash": "8eae9e4d6ef34c83"
   },
   {
-   "id": "q92e0e5",
+   "id": "qd3af1d",
    "clue": "skills from MCP servers, a PreSkillShellCommand hook, and freeze fixes",
-   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-332",
-   "hash": "11d31ddf383862f4"
+   "hash": "15524b79ffd9f2aa"
   },
   {
-   "id": "qf0fb00",
+   "id": "q1eaf4b",
    "clue": "Windows app, Puck car mode, new models",
-   "link": "https://www.turboai.dev/blog/amp-v0-0-1795478457",
-   "hash": "e830d441126c1aba"
+   "hash": "683d1a0e7e03063d"
   },
   {
-   "id": "q2e02dd",
+   "id": "q6ecf80",
    "clue": "Code Mode in cloud-provider terminals and a retry on silent replies",
-   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-331",
-   "hash": "5b451f8de12f4b04"
+   "hash": "451b181efc356446"
   },
   {
-   "id": "q0f8ca5",
+   "id": "q853649",
    "clue": "GPT-6.2 Sol and Astra, a default workspace, and slash-command tab completion",
-   "link": "https://www.turboai.dev/blog/codex-cli-v0-172-0",
-   "hash": "3f03cba996ac030c"
+   "hash": "dab7c3134e0f7875"
   },
   {
-   "id": "q46bc5d",
+   "id": "qb84632",
    "clue": "tighter command permission checks, sign-in file writes refused, Code Mode with agent teams",
-   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-326",
-   "hash": "a87234fc5d2e09e8"
+   "hash": "a4ef6abafe4156f3"
   },
   {
-   "id": "qd8b1c7",
+   "id": "q57265b",
    "clue": "model selector, Boxes, local Portals",
-   "link": "https://www.turboai.dev/blog/amp-v0-0-1794744038",
-   "hash": "e6fe5b6a0b2faf6a"
+   "hash": "e93c4becac2eef00"
   },
   {
-   "id": "qb7898d",
+   "id": "qbb9dec",
    "clue": "Code Mode, hook heartbeats, background sign-in fixes",
-   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-323",
-   "hash": "4085ebe7643131e2"
+   "hash": "56ef8d78a67ee25b"
   },
   {
-   "id": "q14a94e",
+   "id": "qeac061",
    "clue": "incremental tools for OpenAI Responses",
-   "link": "https://www.turboai.dev/blog/codex-cli-v0-167-1",
-   "hash": "83551d06c3cde125"
+   "hash": "283c77f4406028e3"
   },
   {
-   "id": "qad19e7",
+   "id": "qd0bcab",
    "clue": "GitHub Copilot Auto, read from file end",
-   "link": "https://www.turboai.dev/blog/opencode-2-v2-2-7",
-   "hash": "2b449ea3f45ef73e"
+   "hash": "fc06cebb62467891"
   },
   {
-   "id": "q81753e",
+   "id": "q77bfe9",
    "clue": "Fable 5.2 default, MCP OAuth secret-leak fix, Bash permission fixes",
-   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-321",
-   "hash": "b227d97cfcef0264"
+   "hash": "4a5c7f22be16d551"
   },
   {
-   "id": "q55cbeb",
+   "id": "q6684fc",
    "clue": "Spaces, Artifacts, and GitLab",
-   "link": "https://www.turboai.dev/blog/amp-v0-0-1794139239",
-   "hash": "c2f0cbb8ab603db7"
+   "hash": "e79ae4ef652bfa9e"
   },
   {
-   "id": "q7cdfbd",
+   "id": "qdbc03c",
    "clue": "worktree runs, archived sessions, shared MCP pools",
-   "link": "https://www.turboai.dev/blog/opencode-2-v2-2-6",
-   "hash": "4f0cb8b3d8347bd7"
+   "hash": "d496431c732179e9"
   },
   {
-   "id": "q4436de",
+   "id": "q0a5ec8",
    "clue": "background MCP tasks, auto-denied permission prompts",
-   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-319",
-   "hash": "7040336c05aea926"
+   "hash": "e7b73ff42f389390"
   },
   {
-   "id": "qb86817",
+   "id": "q4ce74b",
    "clue": "agent command center, Vertex AI onboarding, backend switching",
-   "link": "https://www.turboai.dev/blog/codex-cli-v0-167-0",
-   "hash": "10d104240e3504bb"
+   "hash": "f1c30516f938353b"
   },
   {
-   "id": "q4c1361",
+   "id": "q505269",
    "clue": "sign-in expiry warnings and an experimental Code Mode",
-   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-318",
-   "hash": "11d1fdc3010d61c7"
+   "hash": "7b5cd5c3bfcc48d4"
   },
   {
-   "id": "q5e4dae",
+   "id": "q6107d2",
    "clue": "list available models, bridge the IDE into container sandboxes",
-   "link": "https://www.turboai.dev/blog/gemini-cli-v0-67-0",
-   "hash": "57ec1db5723bece9"
+   "hash": "58eeec46b0a4f979"
   },
   {
-   "id": "q5d05ac",
+   "id": "q7c088c",
    "clue": "a prompt before tools send your email, SDK hooks that block on failure",
-   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-317",
-   "hash": "286d0c6c119a49b6"
+   "hash": "069d3e36cbf4fcb2"
   }
  ]
 }
