@@ -47,9 +47,9 @@
 
 **Which coding agent shipped this release?**
 
-> “keep your selected model through fallback, cancel, and rewind”
+> “configurable API timeout, /stats heatmap, standalone theme files”
 
-[`Claude Code`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qd60a8e%20Claude%20Code&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Codex CLI`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qd60a8e%20Codex%20CLI&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Gemini CLI`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qd60a8e%20Gemini%20CLI&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`OpenCode`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qd60a8e%20OpenCode&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Amp`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qd60a8e%20Amp&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.)
+[`Claude Code`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20q2c3288%20Claude%20Code&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Codex CLI`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20q2c3288%20Codex%20CLI&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Gemini CLI`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20q2c3288%20Gemini%20CLI&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`OpenCode`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20q2c3288%20OpenCode&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Amp`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20q2c3288%20Amp&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.)
 
 **Ask for a tip** (a bot replies with a TurboAI.dev guide)
 
