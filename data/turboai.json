@@ -1,0 +1,275 @@
+{
+ "fetched": "2026-11-29T03:46:35.730Z",
+ "guides": [
+  {
+   "title": "Claude Code \"Held message from another session\": the Always deliver prompt",
+   "link": "https://www.turboai.dev/blog/claude-code-held-message-always-deliver-guide",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Claude Code Skills from MCP Servers: How server:skill Works and How to Turn It On",
+   "link": "https://www.turboai.dev/blog/claude-code-mcp-skills-guide",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Claude Code Subagent Limits: Spawn Cap, Concurrency, and Nesting Depth",
+   "link": "https://www.turboai.dev/blog/claude-code-subagent-limits-guide",
+   "date": "2026-11-27"
+  },
+  {
+   "title": "Claude Code /goal: Keep Claude Working Until a Condition Is Met",
+   "link": "https://www.turboai.dev/blog/claude-code-goal-command-guide",
+   "date": "2026-11-26"
+  },
+  {
+   "title": "Can an MCP Server Tell Claude Code to Hide Things From You?",
+   "link": "https://www.turboai.dev/blog/claude-code-mcp-tool-result-instructions-guide",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "Claude Code \"This sign-in cannot read meetings\": Why the claude.ai Meetings Connector Fails and /login Does Not Fix It",
+   "link": "https://www.turboai.dev/blog/claude-code-meetings-connector-projects-scope-guide",
+   "date": "2026-11-23"
+  },
+  {
+   "title": "/plugin enable cc-plugin-you-should-know@builtin: What Claude Code's You Should Know Mod Does",
+   "link": "https://www.turboai.dev/blog/claude-code-you-should-know-plugin-guide",
+   "date": "2026-11-21"
+  },
+  {
+   "title": "Always-On Agents in Claude Code: Inbox, Timers, Memory, Permissions, Outbox",
+   "link": "https://www.turboai.dev/blog/claude-code-always-on-agents-guide",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Claude Code \"Auto-compact will soon summarize older messages\": What /context Is Telling You",
+   "link": "https://www.turboai.dev/blog/claude-code-auto-compact-soon-guide",
+   "date": "2026-11-18"
+  },
+  {
+   "title": "Claude Code Code Mode: How to Turn It On, What It Changes, and Why It Won't Start",
+   "link": "https://www.turboai.dev/blog/claude-code-code-mode-guide",
+   "date": "2026-11-15"
+  },
+  {
+   "title": "How Much Does Claude Code Cost? Plans, API, OpenRouter and Bedrock Prices",
+   "link": "https://www.turboai.dev/blog/claude-code-pricing-guide",
+   "date": "2026-11-15"
+  },
+  {
+   "title": "How to Install Codex CLI on Windows, WSL, macOS and Linux",
+   "link": "https://www.turboai.dev/blog/codex-cli-install-guide",
+   "date": "2026-11-15"
+  },
+  {
+   "title": "Codex Plan Mode: How to Turn It On and Off, Plus Auto Review and Auto Mode",
+   "link": "https://www.turboai.dev/blog/codex-plan-mode-auto-review-guide",
+   "date": "2026-11-15"
+  },
+  {
+   "title": "How to Install OpenCode: npm, curl, Homebrew, Windows, Desktop App and API Key",
+   "link": "https://www.turboai.dev/blog/opencode-install-guide",
+   "date": "2026-11-15"
+  },
+  {
+   "title": "Fable 5.2 Not Showing in Claude Code or VS Code: Cause and 3 Fixes",
+   "link": "https://www.turboai.dev/blog/claude-code-disable-telemetry-fable-guide",
+   "date": "2026-11-14"
+  },
+  {
+   "title": "What Is ip_reminder in Claude Code? The Hidden Copyright Reminder, Explained",
+   "link": "https://www.turboai.dev/blog/claude-code-ip-reminder-guide",
+   "date": "2026-11-14"
+  },
+  {
+   "title": "Claude Code subagentStatusLine Stopped Working in 2.1.323: What Changed and What to Do",
+   "link": "https://www.turboai.dev/blog/claude-code-subagent-statusline-removed-guide",
+   "date": "2026-11-14"
+  },
+  {
+   "title": "Turn Off the Artifact Tool in Claude Code to Free 12k Tokens of Context",
+   "link": "https://www.turboai.dev/blog/claude-code-artifact-tool-context",
+   "date": "2026-11-10"
+  },
+  {
+   "title": "What Claude Code Loads From CLAUDE.md at Session Start, and How to Cut It",
+   "link": "https://www.turboai.dev/blog/claude-code-claude-md-context-loading",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "Claude Code \"Don't Ask Again\" Saved My Password to settings.local.json: Find It and Fix It",
+   "link": "https://www.turboai.dev/blog/claude-code-dont-ask-again-secrets-guide",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "Claude Code .claude/rules: Path-Scoped Rules That Load Only When Needed",
+   "link": "https://www.turboai.dev/blog/claude-code-rules-folder-guide",
+   "date": "2026-11-09"
+  },
+  {
+   "title": "Why Claude Code Put Your Email in a User-Agent Header, and How to Stop It",
+   "link": "https://www.turboai.dev/blog/claude-code-email-user-agent-guide",
+   "date": "2026-11-08"
+  },
+  {
+   "title": "How to Install and Update Claude Code: npm install -g @anthropic-ai/claude-code, Native Installer and Windows",
+   "link": "https://www.turboai.dev/blog/claude-code-install-update-guide",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Codex \"stream disconnected before completion\": What It Means and How to Fix It",
+   "link": "https://www.turboai.dev/blog/codex-stream-disconnected-before-completion",
+   "date": "2026-11-04"
+  },
+  {
+   "title": "Claude Code \"What's contributing to your limits usage?\": How to Read the /usage Breakdown",
+   "link": "https://www.turboai.dev/blog/claude-code-limits-usage-breakdown-guide",
+   "date": "2026-11-03"
+  },
+  {
+   "title": "\"Your own Claude Code hooks aren't running in this session\": Why Claude Code Hooks Are Not Running",
+   "link": "https://www.turboai.dev/blog/claude-code-personal-hooks-off-guide",
+   "date": "2026-11-03"
+  }
+ ],
+ "bank": [
+  {
+   "id": "qbd2a7e",
+   "clue": "keep your selected model through fallback, cancel, and rewind",
+   "link": "https://www.turboai.dev/blog/gemini-cli-v0-68-0",
+   "hash": "4f2b9b31d56ab643"
+  },
+  {
+   "id": "q100e6c",
+   "clue": "configurable API timeout, /stats heatmap, standalone theme files",
+   "link": "https://www.turboai.dev/blog/gemini-cli-v0-69-0",
+   "hash": "2fb56d02f56174ec"
+  },
+  {
+   "id": "qb842c8",
+   "clue": "shell command policy matching, worktree-safe auth restarts",
+   "link": "https://www.turboai.dev/blog/gemini-cli-v0-70-0",
+   "hash": "439beb4a482c36bc"
+  },
+  {
+   "id": "qc792db",
+   "clue": "bearer-token auth for the A2A server",
+   "link": "https://www.turboai.dev/blog/gemini-cli-v0-71-1",
+   "hash": "922d4b3b1bc07bc7"
+  },
+  {
+   "id": "q28d00e",
+   "clue": "desktop browser, automations, background subagents",
+   "link": "https://www.turboai.dev/blog/opencode-2-v2-4-2",
+   "hash": "b29399c92f3f2265"
+  },
+  {
+   "id": "q7a4ee1",
+   "clue": "desktop 2.0 upgrade and fixes for image-heavy sessions",
+   "link": "https://www.turboai.dev/blog/opencode-v1-19-6",
+   "hash": "010a2cf15fc44c78"
+  },
+  {
+   "id": "q92e0e5",
+   "clue": "skills from MCP servers, a PreSkillShellCommand hook, and freeze fixes",
+   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-332",
+   "hash": "11d31ddf383862f4"
+  },
+  {
+   "id": "qf0fb00",
+   "clue": "Windows app, Puck car mode, new models",
+   "link": "https://www.turboai.dev/blog/amp-v0-0-1795478457",
+   "hash": "e830d441126c1aba"
+  },
+  {
+   "id": "q2e02dd",
+   "clue": "Code Mode in cloud-provider terminals and a retry on silent replies",
+   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-331",
+   "hash": "5b451f8de12f4b04"
+  },
+  {
+   "id": "q0f8ca5",
+   "clue": "GPT-6.2 Sol and Astra, a default workspace, and slash-command tab completion",
+   "link": "https://www.turboai.dev/blog/codex-cli-v0-172-0",
+   "hash": "3f03cba996ac030c"
+  },
+  {
+   "id": "q46bc5d",
+   "clue": "tighter command permission checks, sign-in file writes refused, Code Mode with agent teams",
+   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-326",
+   "hash": "a87234fc5d2e09e8"
+  },
+  {
+   "id": "qd8b1c7",
+   "clue": "model selector, Boxes, local Portals",
+   "link": "https://www.turboai.dev/blog/amp-v0-0-1794744038",
+   "hash": "e6fe5b6a0b2faf6a"
+  },
+  {
+   "id": "qb7898d",
+   "clue": "Code Mode, hook heartbeats, background sign-in fixes",
+   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-323",
+   "hash": "4085ebe7643131e2"
+  },
+  {
+   "id": "q14a94e",
+   "clue": "incremental tools for OpenAI Responses",
+   "link": "https://www.turboai.dev/blog/codex-cli-v0-167-1",
+   "hash": "83551d06c3cde125"
+  },
+  {
+   "id": "qad19e7",
+   "clue": "GitHub Copilot Auto, read from file end",
+   "link": "https://www.turboai.dev/blog/opencode-2-v2-2-7",
+   "hash": "2b449ea3f45ef73e"
+  },
+  {
+   "id": "q81753e",
+   "clue": "Fable 5.2 default, MCP OAuth secret-leak fix, Bash permission fixes",
+   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-321",
+   "hash": "b227d97cfcef0264"
+  },
+  {
+   "id": "q55cbeb",
+   "clue": "Spaces, Artifacts, and GitLab",
+   "link": "https://www.turboai.dev/blog/amp-v0-0-1794139239",
+   "hash": "c2f0cbb8ab603db7"
+  },
+  {
+   "id": "q7cdfbd",
+   "clue": "worktree runs, archived sessions, shared MCP pools",
+   "link": "https://www.turboai.dev/blog/opencode-2-v2-2-6",
+   "hash": "4f0cb8b3d8347bd7"
+  },
+  {
+   "id": "q4436de",
+   "clue": "background MCP tasks, auto-denied permission prompts",
+   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-319",
+   "hash": "7040336c05aea926"
+  },
+  {
+   "id": "qb86817",
+   "clue": "agent command center, Vertex AI onboarding, backend switching",
+   "link": "https://www.turboai.dev/blog/codex-cli-v0-167-0",
+   "hash": "10d104240e3504bb"
+  },
+  {
+   "id": "q4c1361",
+   "clue": "sign-in expiry warnings and an experimental Code Mode",
+   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-318",
+   "hash": "11d1fdc3010d61c7"
+  },
+  {
+   "id": "q5e4dae",
+   "clue": "list available models, bridge the IDE into container sandboxes",
+   "link": "https://www.turboai.dev/blog/gemini-cli-v0-67-0",
+   "hash": "57ec1db5723bece9"
+  },
+  {
+   "id": "q5d05ac",
+   "clue": "a prompt before tools send your email, SDK hooks that block on failure",
+   "link": "https://www.turboai.dev/blog/claude-code-env-vars-v2-1-317",
+   "hash": "286d0c6c119a49b6"
+  }
+ ]
+}

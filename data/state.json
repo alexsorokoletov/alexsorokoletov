@@ -1,0 +1,20 @@
+{
+ "quiz": {
+  "current": "qbd2a7e",
+  "scores": {},
+  "answered": {}
+ },
+ "tips": [],
+ "now": [
+  {
+   "repo": "bopbop",
+   "date": "2026-11-29",
+   "description": "Browser control for AI agents: fewer tokens, fewer calls, works in your own Chrome"
+  },
+  {
+   "repo": "openbp",
+   "date": "2026-11-29",
+   "description": "Sync your Bluetooth blood pressure monitor to Apple Health without giving your data to the manufacturer. No…"
+  }
+ ]
+}
