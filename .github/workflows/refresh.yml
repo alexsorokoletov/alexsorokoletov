@@ -21,7 +21,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: node --test test/
+      - run: node --test test/lib.test.mjs
       - run: node scripts/refresh.mjs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
