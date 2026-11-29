@@ -108,6 +108,10 @@ await make("hero", (L, c) => {
   return panel({ lines, L, c, dots: true, label: `${head} ${profile.about.join(". ")}`, extraCss: typing });
 });
 
+const cmdLine = (L, cmd, note = "") => {
+  const fits = 2 + cmd.length + 2 + note.length <= cols(L);
+  return { segs: [seg("$ ", "prompt", 800), seg(cmd, "fg", 800), seg(note && fits ? "  " + note : "", "dim")] };
+};
 const header = (name, cmd, note = "") =>
   make(name, (L, c) => {
     const fits = 2 + cmd.length + 2 + note.length <= cols(L);
@@ -115,26 +119,37 @@ const header = (name, cmd, note = "") =>
   });
 
 await header("h-shipped", "ls ~/shipped");
-await header("h-turboai", "turboai --help", "AI coding CLIs, tracked");
-await header("h-now", "git log --since=14.days");
-await header("h-career", "git log --oneline career");
-await header("h-play", "play", "click an answer");
 await header("h-tips", "/tip", "click a topic");
 
-const turboRows = profile.turboai.map((t) => ({ ...t, name: `t-${t.cmd}` }));
-for (const t of turboRows) await make(t.name, (L, c) => panel({ lines: kv(t.cmd, t.text, L), L, c, label: `${t.cmd}: ${t.text}` }));
 const weekly = turbo.guides.slice(0, 3);
-for (const [i, g] of weekly.entries()) await make(`t-week-${i}`, (L, c) => panel({ lines: kv(g.date.slice(5), g.title, L, { keyColor: "dim", keyW: 7 }), L, c, label: g.title }));
+await make("turboai", (L, c) =>
+  panel({
+    L, c, dots: true,
+    label: `turboai --help. ${profile.turboai.map((t) => t.text).join(". ")}. New this week: ${weekly.map((g) => g.title).join(". ")}`,
+    lines: [
+      cmdLine(L, "turboai --help", "AI coding CLIs, tracked"),
+      ...profile.turboai.flatMap((t, i) => kv(t.cmd, t.text, L).map((x, j) => ({ ...x, gap: !i && !j ? 8 : 0 }))),
+      { gap: 10, segs: [seg("# new this week", "dim")] },
+      ...weekly.flatMap((g) => kv(g.date.slice(5), g.title, L, { keyColor: "dim", keyW: 7 })),
+    ],
+  })
+);
 
 const now = state.now || [];
-for (const [i, n] of now.entries())
-  await make(`now-${i}`, (L, c) => panel({ lines: kv(n.repo, `${n.date.slice(5)} · ${n.description}`, L, { keyW: 13, textColor: "dim" }), L, c, label: `${n.repo}: ${n.description}` }));
+if (now.length)
+  await make("now", (L, c) =>
+    panel({
+      L, c, dots: true, label: `Recent pushes: ${now.map((n) => `${n.repo}: ${n.description}`).join(". ")}`,
+      lines: [cmdLine(L, "git log --since=14.days"), ...now.flatMap((n, i) => kv(n.repo, `${n.date.slice(5)} · ${n.description}`, L, { keyW: 13, textColor: "dim" }).map((x, j) => ({ ...x, gap: !j ? (i ? 4 : 8) : 0 })))],
+    })
+  );
 
 await make("career", (L, c) =>
   panel({
-    lines: profile.career.flatMap(([y, t]) =>
-      wrap(t, cols(L) - 8).map((part, i) => (i ? { indent: 8, segs: [seg(part)] } : { segs: [seg("* ", "prompt"), seg(y + "  ", "key", 800), seg(part)] }))
-    ),
+    dots: true,
+    lines: [cmdLine(L, "git log --oneline career"), ...profile.career.flatMap(([y, t], k) =>
+      wrap(t, cols(L) - 8).map((part, i) => (i ? { indent: 8, segs: [seg(part)] } : { gap: k ? 0 : 8, segs: [seg("* ", "prompt"), seg(y + "  ", "key", 800), seg(part)] }))
+    )],
     L, c, label: profile.career.map((r) => r.join(" ")).join(". "),
   })
 );
@@ -142,7 +157,8 @@ await make("career", (L, c) =>
 const q = pickQuestion(turbo.bank, today);
 await make("quiz", (L, c) =>
   panel({
-    lines: [...wrap("Which coding agent shipped this release?", cols(L)).map((t) => ({ segs: [seg(t, "fg", 800)] })), ...wrap(`“${q.clue}”`, cols(L)).map((t, i) => ({ gap: i ? 0 : 4, segs: [seg(t, "dim")] }))],
+    dots: true,
+    lines: [cmdLine(L, "play", "question of the day"), ...wrap("Which coding agent shipped this release?", cols(L)).map((t, i) => ({ gap: i ? 0 : 8, segs: [seg(t, "fg", 800)] })), ...wrap(`“${q.clue}”`, cols(L)).map((t, i) => ({ gap: i ? 0 : 4, segs: [seg(t, "dim")] }))],
     L, c, label: `Which coding agent shipped this release? ${q.clue}`,
   })
 );
@@ -188,25 +204,6 @@ for (const p of profile.projects) {
   cards.set(p.repo, v);
 }
 
-// ---------- lab: compare section styles (LAB=1) ----------
-if (process.env.LAB) {
-  const hdr = (L) => ({ segs: [seg("$ ", "prompt", 800), seg("turboai --help", "fg", 800), seg(L === LAYOUTS.wide ? "  AI coding CLIs, tracked" : "", "dim")] });
-  await make("labA", (L, c) =>
-    panel({
-      L, c, dots: true, label: "turboai --help",
-      lines: [hdr(L), ...turboRows.flatMap((t, i) => kv(t.cmd, t.text, L).map((x, j) => ({ ...x, gap: i === 0 && j === 0 ? 8 : 0 }))),
-        { gap: 10, segs: [seg("# new this week", "dim")] }, ...weekly.flatMap((g) => kv(g.date.slice(5), g.title, L, { keyColor: "dim", keyW: 7 }))],
-    })
-  );
-  const rows = [
-    { name: "labB-h", rows: (L) => [hdr(L)], shape: "top", padY: 14 },
-    ...turboRows.map((t) => ({ name: `labB-${t.cmd}`, rows: (L) => kv(t.cmd, t.text, L), href: t.url })),
-    ...weekly.map((g, i) => ({ name: `labB-w${i}`, rows: (L) => kv(g.date.slice(5), g.title, L, { keyColor: "dim", keyW: 7 }), href: g.link, last: i === weekly.length - 1 })),
-  ];
-  for (const rw of rows) await make(rw.name, (L, c) => panel({ L, c, label: rw.name, lines: rw.rows(L), shape: rw.shape || (rw.last ? "bottom" : "mid"), padY: rw.padY || 7 }));
-  globalThis.__lab = rows;
-}
-
 // ---------- write ----------
 await rm(new URL("svg/", root), { recursive: true, force: true });
 await mkdir(new URL("svg/", root), { recursive: true });
@@ -223,10 +220,10 @@ const R = [];
 R.push(block(link("https://turboai.dev/trackers", pic("hero", `${profile.headline.join(" ")} ${profile.about.join(". ")}`))), "");
 R.push(block(link(`https://github.com/${profile.login}?tab=repositories`, pic("h-shipped", "$ ls ~/shipped"))));
 R.push("<p>\n" + profile.projects.map((p) => link(`https://github.com/${profile.login}/${p.repo}`, `<picture><source media="(prefers-color-scheme: dark)" srcset="svg/card-${p.repo}-dark.svg"><img src="svg/card-${p.repo}-light.svg" alt="${alt(p.repo + ": " + p.lines.join(" "))}" width="336"></picture>`)).join("\n") + "\n</p>", "");
-R.push(block(link("https://turboai.dev", pic("h-turboai", "$ turboai --help")), ...turboRows.map((t) => link(t.url, pic(t.name, `${t.cmd}: ${t.text}`))), ...weekly.map((g, i) => link(g.link, pic(`t-week-${i}`, g.title)))), "");
-if (now.length) R.push(block(link(`https://github.com/${profile.login}?tab=repositories`, pic("h-now", "$ git log --since=14.days")), ...now.map((n, i) => link(`https://github.com/${profile.login}/${n.repo}`, pic(`now-${i}`, `${n.repo}: ${n.description}`)))), "");
-R.push(block(link(profile.linkedin, pic("h-career", "$ git log --oneline career")), link(profile.linkedin, pic("career", "career"))), "");
-R.push(block(link("https://turboai.dev/trackers", pic("h-play", "$ play")), link("https://turboai.dev/trackers", pic("quiz", `Which coding agent shipped this release? ${q.clue}`))), "");
+R.push(block(link("https://turboai.dev", pic("turboai", `turboai --help: ${profile.turboai.map((t) => t.text).join(". ")}`))), "");
+if (now.length) R.push(block(link(`https://github.com/${profile.login}?tab=repositories`, pic("now", `Recent pushes: ${now.map((n) => n.repo).join(", ")}`))), "");
+R.push(block(link(profile.linkedin, pic("career", `Career: ${profile.career.map((r) => r.join(" ")).join(". ")}`))), "");
+R.push(block(link("https://turboai.dev/trackers", pic("quiz", `Question of the day: which coding agent shipped this release? ${q.clue}`))), "");
 for (const h of HARNESSES) {
   const right = h === q.harness;
   R.push(`<details><summary><code>${h}</code></summary>\n\n${link(right ? q.link : "https://turboai.dev/trackers", pic(`a-${h.replace(/\s/g, "")}`, right ? `Correct: ${h}` : `Not ${h}`))}\n\n</details>`);
@@ -237,11 +234,4 @@ for (const [i, { topic, g }] of tips.entries())
   R.push(`<details><summary><code>/tip ${topic}</code></summary>\n\n${link(g.link, pic(`tip-${i}`, g.title))}\n\n</details>`);
 R.push("", `<sub>New question every day. Built by a scheduled GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts. No tracking, nothing to sign in to.</sub>`, "");
 await writeFile(new URL("README.md", root), R.join("\n"));
-if (process.env.LAB) {
-  await mkdir(new URL("lab/", root), { recursive: true });
-  const P = (n) => pic(n, n).replaceAll('srcset="svg/', 'srcset="../svg/').replace('src="svg/', 'src="../svg/');
-  const md = ["## A: one window", "", block(link("https://turboai.dev", P("labA"))), "", "## B: seamless rows (each row its own link)", "",
-    block(...globalThis.__lab.map((rw) => link(rw.href || "https://turboai.dev", P(rw.name))))];
-  await writeFile(new URL("lab/compare.md", root), md.join("\n"));
-}
 console.log(`built README.md + ${out.size * 4 + cards.size * 2} svgs (question: ${q.harness})`);

@@ -25,12 +25,12 @@
       ]
     },
     {
-      "repo": "openbp",
-      "meta": "Swift · iOS · BLE",
+      "repo": "depth",
+      "meta": "Claude Code skill",
       "lines": [
-        "BP monitor → Apple Health.",
-        "Your data skips the manufacturer.",
-        "no account · no cloud · BLS 0x1810"
+        "Deeper version of any task.",
+        "4 questions, then a rewritten prompt",
+        "npx skills add alexsorokoletov/depth"
       ],
       "hi": []
     },
@@ -47,12 +47,12 @@
       ]
     },
     {
-      "repo": "depth",
-      "meta": "Claude Code skill",
+      "repo": "openbp",
+      "meta": "Swift · iOS · BLE",
       "lines": [
-        "Deeper version of any task.",
-        "4 questions, then a rewritten prompt",
-        "npx skills add alexsorokoletov/depth"
+        "BP monitor → Apple Health.",
+        "Your data skips the manufacturer.",
+        "no account · no cloud · BLS 0x1810"
       ],
       "hi": []
     }
