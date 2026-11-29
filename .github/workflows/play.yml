@@ -5,9 +5,8 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency:
-  group: profile-state
-  cancel-in-progress: false
+# No concurrency group: GitHub keeps only one pending run per group and cancels the rest,
+# which dropped moves in a burst. Each run instead retries on a fresh checkout until its push lands.
 jobs:
   play:
     if: startsWith(github.event.issue.title, 'quiz:') || startsWith(github.event.issue.title, 'tip:')
@@ -19,7 +18,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: handle move
+      - name: handle move and push (retry on race)
         id: move
         # Title and login are passed as env vars only; never put them inside run: text.
         env:
@@ -27,11 +26,20 @@ jobs:
           ISSUE_USER: ${{ github.event.issue.user.login }}
           QUIZ_SALT: ${{ secrets.QUIZ_SALT }}
         run: |
-          set +e
-          node scripts/play.mjs
-          code=$?
-          set -e
-          if [ "$code" = 0 ]; then echo "handled=true" >> "$GITHUB_OUTPUT"; elif [ "$code" != 78 ]; then exit "$code"; fi
+          git config user.name "profile-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5 6; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            set +e; node scripts/play.mjs; code=$?; set -e
+            if [ "$code" = 78 ]; then echo "handled=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+            [ "$code" = 0 ] || exit "$code"
+            git add -A README.md svg data
+            if git diff --cached --quiet || { git commit -qm "play: update profile" && git push -q origin HEAD:main; }; then
+              echo "handled=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            sleep $((attempt * 2 + RANDOM % 3))
+          done
+          exit 1
       - name: reply and close
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -43,12 +51,3 @@ jobs:
             gh issue comment "$NUM" --body "I could not read that move. Use one of the links on the profile: https://github.com/${{ github.repository_owner }}"
           fi
           gh issue close "$NUM"
-      - name: commit if changed
-        if: steps.move.outputs.handled == 'true'
-        run: |
-          git config user.name "profile-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A README.md svg data
-          git diff --cached --quiet && exit 0
-          git commit -m "play: update profile"
-          git pull --rebase && git push

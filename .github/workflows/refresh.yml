@@ -9,7 +9,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: profile-state
+  group: refresh
   cancel-in-progress: false
 jobs:
   refresh:
@@ -22,15 +22,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: node --test test/lib.test.mjs
-      - run: node scripts/refresh.mjs
+      - name: refresh and push (retry on race with play)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           QUIZ_SALT: ${{ secrets.QUIZ_SALT }}
-      - name: commit if changed
         run: |
           git config user.name "profile-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A README.md svg data
-          git diff --cached --quiet && exit 0
-          git commit -m "refresh profile"
-          git pull --rebase && git push
+          for attempt in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            node scripts/refresh.mjs
+            git add -A README.md svg data
+            git diff --cached --quiet && exit 0
+            git commit -qm "refresh profile" && git push -q origin HEAD:main && exit 0
+            sleep $((attempt * 3))
+          done
+          exit 1
