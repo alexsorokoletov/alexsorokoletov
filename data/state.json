@@ -1,9 +1,12 @@
 {
  "quiz": {
-  "current": "q2c3288",
-  "scores": {},
+  "current": "qb32882",
+  "scores": {
+   "alexsorokoletov": 1
+  },
   "answered": {
-   "qd60a8e:alexsorokoletov": true
+   "qd60a8e:alexsorokoletov": true,
+   "q2c3288:alexsorokoletov": true
   }
  },
  "tips": [
