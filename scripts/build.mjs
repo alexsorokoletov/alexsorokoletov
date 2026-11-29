@@ -87,7 +87,7 @@ await make("hero", (L, c) => {
     { ...step("ty", 0.9), segs: [seg("> ", "prompt"), seg("who is alexsorokoletov?")] },
   ];
   const head = profile.headline.join(" ");
-  wrap(head, cols(L, L.big)).forEach((h, i) => lines.push({ ...step("ty", 0.7), fs: L.big, gap: i ? 0 : 8, segs: [seg(h, "fg", 800)] }));
+  profile.headline.flatMap((h) => wrap(h, cols(L, L.big))).forEach((h, i) => lines.push({ ...step("ty", 0.7), fs: L.big, gap: i ? 0 : 8, segs: [seg(h, "fg", 800)] }));
   profile.about.forEach((a, i) =>
     wrap(a, cols(L) - 2).forEach((p, j) => lines.push({ ...step("fi", 0.25), gap: i === 0 && j === 0 ? 10 : 0, indent: j ? 2 : 0, segs: j ? [seg(p, "dim")] : [seg("● ", "ok"), seg(p, "dim")] }))
   );
@@ -102,6 +102,7 @@ await header("h-turboai", "turboai --help", "AI coding CLIs, tracked");
 await header("h-now", "git log --since=14.days");
 await header("h-career", "git log --oneline career");
 await header("h-play", "play", "click an answer");
+await header("h-tips", "/tip", "click a topic");
 
 const turboRows = profile.turboai.map((t) => ({ ...t, name: `t-${t.cmd}` }));
 for (const t of turboRows) await make(t.name, (L, c) => panel({ lines: kv(t.cmd, t.text, L), L, c, label: `${t.cmd}: ${t.text}` }));
@@ -190,7 +191,7 @@ for (const h of HARNESSES) {
   R.push(`<details><summary><code>${h}</code></summary>\n\n${link(right ? q.link : "https://turboai.dev/trackers", pic(`a-${h.replace(/\s/g, "")}`, right ? `Correct: ${h}` : `Not ${h}`))}\n\n</details>`);
 }
 R.push("");
-R.push("<p></p>");
+R.push("", block(link("https://turboai.dev", pic("h-tips", "$ /tip"))), "");
 for (const [i, { topic, g }] of tips.entries())
   R.push(`<details><summary><code>/tip ${topic}</code></summary>\n\n${link(g.link, pic(`tip-${i}`, g.title))}\n\n</details>`);
 R.push("", `<sub>New question every day. Built by a scheduled GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts. No tracking, nothing to sign in to.</sub>`, "");

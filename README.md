@@ -64,7 +64,11 @@
 
 </details>
 
-<p></p>
+
+<p>
+<a href="https://turboai.dev"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/h-tips-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/h-tips-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/h-tips-wide-dark.svg"><img src="svg/h-tips-wide-light.svg" alt="$ /tip" width="680"></picture></a>
+</p>
+
 <details><summary><code>/tip subagents</code></summary>
 
 <a href="https://turboai.dev/blog/claude-code-subagent-limits-guide"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/tip-0-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/tip-0-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/tip-0-wide-dark.svg"><img src="svg/tip-0-wide-light.svg" alt="Claude Code Subagent Limits: Spawn Cap, Concurrency, and Nesting Depth" width="680"></picture></a>

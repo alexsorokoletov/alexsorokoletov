@@ -3,8 +3,8 @@
 <rect x="0.5" y="0.5" width="679" height="306" rx="10" fill="#fbfaf7" stroke="#e4ded4"/><circle cx="20" cy="18" r="5" fill="#e4ded4"/><circle cx="36" cy="18" r="5" fill="#e4ded4"/><circle cx="52" cy="18" r="5" fill="#e4ded4"/>
 <text class="ty" style="animation-delay:0.2s" x="20" y="57" font-size="15" xml:space="preserve"><tspan fill="#857d74">~/alex $ claude</tspan></text>
 <text class="ty" style="animation-delay:1.0s" x="20" y="80" font-size="15" xml:space="preserve"><tspan fill="#b4531a">&gt; </tspan><tspan fill="#2a2622">who is alexsorokoletov?</tspan></text>
-<text class="ty" style="animation-delay:1.9s" x="20" y="127" font-size="25" xml:space="preserve"><tspan fill="#2a2622" font-weight="800">I build the UI people use, and make coding</tspan></text>
-<text class="ty" style="animation-delay:2.6s" x="20" y="166" font-size="25" xml:space="preserve"><tspan fill="#2a2622" font-weight="800">agents do more with less.</tspan></text>
+<text class="ty" style="animation-delay:1.9s" x="20" y="127" font-size="25" xml:space="preserve"><tspan fill="#2a2622" font-weight="800">I build the UI people use,</tspan></text>
+<text class="ty" style="animation-delay:2.6s" x="20" y="166" font-size="25" xml:space="preserve"><tspan fill="#2a2622" font-weight="800">and make coding agents do more with less.</tspan></text>
 <text class="fi" style="animation-delay:3.3s" x="20" y="199" font-size="15" xml:space="preserve"><tspan fill="#2e7d4f">● </tspan><tspan fill="#857d74">Principal Engineer · React · Next.js · TypeScript</tspan></text>
 <text class="fi" style="animation-delay:3.5s" x="20" y="222" font-size="15" xml:space="preserve"><tspan fill="#2e7d4f">● </tspan><tspan fill="#857d74">AI coding agents · MCP servers · Claude Code skills</tspan></text>
 <text class="fi" style="animation-delay:3.8s" x="20" y="245" font-size="15" xml:space="preserve"><tspan fill="#2e7d4f">● </tspan><tspan fill="#857d74">I write the AI coding CLI trackers at TurboAI.dev: every Claude Code,</tspan></text>
