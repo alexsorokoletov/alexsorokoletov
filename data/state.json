@@ -6,6 +6,10 @@
  },
  "tips": [
   {
+   "topic": "subagents",
+   "link": "https://www.turboai.dev/blog/claude-code-subagent-limits-guide"
+  },
+  {
    "topic": "goal",
    "link": "https://www.turboai.dev/blog/claude-code-goal-command-guide"
   }
