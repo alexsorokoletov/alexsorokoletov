@@ -1,14 +1,12 @@
 // Builds svg/*.svg and README.md from data/*.json. Run: node scripts/build.mjs
-// No backend: every section is a terminal-style SVG; tips use native <details>.
+// Static: the hero and the TurboAI window are terminal-style SVGs (wide + phone, light + dark).
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import subsetFont from "subset-font";
-import { xml, wrap, matchTip } from "./lib.mjs";
+import { xml, wrap } from "./lib.mjs";
 
 const root = new URL("..", import.meta.url);
 const rd = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
 const profile = await rd("data/profile.json");
-const turbo = await rd("data/turboai.json");
-const state = await rd("data/state.json");
 
 const THEMES = {
   light: { bg: "#fbfaf7", fg: "#2a2622", dim: "#857d74", prompt: "#b4531a", ok: "#2e7d4f", bad: "#b42318", key: "#5b4bb7", border: "#e4ded4" },
@@ -37,16 +35,7 @@ async function fontCss(text) {
 // A line = array of segments {t, c (theme color key), w (weight)}; line options: fs, gap (extra space above), cls.
 const seg = (t, c = "fg", w = 400) => ({ t, c, w });
 
-// shape: "all" = framed card; "top" | "mid" | "bottom" = borderless slices that stack into one window.
-function bgShape(w, h, shape, c) {
-  const r = 10;
-  if (shape === "all") return `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${r}" fill="${c.bg}" stroke="${c.border}"/>`;
-  if (shape === "top") return `<path d="M0 ${h}V${r}Q0 0 ${r} 0H${w - r}Q${w} 0 ${w} ${r}V${h}Z" fill="${c.bg}"/>`;
-  if (shape === "bottom") return `<path d="M0 0H${w}V${h - r}Q${w} ${h} ${w - r} ${h}H${r}Q0 ${h} 0 ${h - r}Z" fill="${c.bg}"/>`;
-  return `<rect width="${w}" height="${h}" fill="${c.bg}"/>`;
-}
-
-async function panel({ lines, L, c, dots = false, label, extraCss = "", shape = "all", padY = 12 }) {
+async function panel({ lines, L, c, dots = false, label, extraCss = "", padY = 12 }) {
   let y = dots ? 30 : padY;
   const els = [];
   for (const ln of lines) {
@@ -66,7 +55,7 @@ async function panel({ lines, L, c, dots = false, label, extraCss = "", shape = 
   const dotEls = dots ? [20, 36, 52].map((cx) => `<circle cx="${cx}" cy="18" r="5" fill="${c.border}"/>`).join("") : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${L.w}" height="${h}" viewBox="0 0 ${L.w} ${h}" role="img" aria-label="${xml(label)}">
 <style>${await fontCss(text)}text{font-family:${FONT}}${extraCss}</style>
-${bgShape(L.w, h, shape, c)}${dotEls}
+<rect x="0.5" y="0.5" width="${L.w - 1}" height="${h - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>${dotEls}
 ${els.join("\n")}
 </svg>`;
 }
@@ -111,83 +100,21 @@ const cmdLine = (L, cmd, note = "") => {
   const fits = 2 + cmd.length + 2 + note.length <= cols(L);
   return { segs: [seg("$ ", "prompt", 800), seg(cmd, "fg", 800), seg(note && fits ? "  " + note : "", "dim")] };
 };
-const header = (name, cmd, note = "") =>
-  make(name, (L, c) => {
-    const fits = 2 + cmd.length + 2 + note.length <= cols(L);
-    return panel({ lines: [{ segs: [seg("$ ", "prompt", 800), seg(cmd, "fg", 800), seg(note && fits ? "  " + note : "", "dim")] }], L, c, label: `$ ${cmd}` });
-  });
-
-await header("h-shipped", "ls ~/shipped");
-await header("h-tips", "/tip", "click a topic");
-
-const weekly = turbo.guides.slice(0, 3);
 await make("turboai", (L, c) =>
   panel({
     L, c, dots: true,
-    label: `turboai --help. ${profile.turboai.map((t) => t.text).join(". ")}. New this week: ${weekly.map((g) => g.title).join(". ")}`,
+    label: `turboai --help. ${profile.turboai.map((t) => t.text).join(". ")}`,
     lines: [
       cmdLine(L, "turboai --help", "AI coding CLIs, tracked"),
       ...profile.turboai.flatMap((t, i) => kv(t.cmd, t.text, L).map((x, j) => ({ ...x, gap: !i && !j ? 8 : 0 }))),
-      { gap: 10, segs: [seg("# new this week", "dim")] },
-      ...weekly.flatMap((g) => kv(g.date.slice(5), g.title, L, { keyColor: "dim", keyW: 7 })),
     ],
   })
 );
-
-const now = state.now || [];
-if (now.length)
-  await make("now", (L, c) =>
-    panel({
-      L, c, dots: true, label: `Recent pushes: ${now.map((n) => `${n.repo}: ${n.description}`).join(". ")}`,
-      lines: [cmdLine(L, "git log --since=14.days"), ...now.flatMap((n, i) => kv(n.repo, `${n.date.slice(5)} · ${n.description}`, L, { keyW: 13, textColor: "dim" }).map((x, j) => ({ ...x, gap: !j ? (i ? 4 : 8) : 0 })))],
-    })
-  );
-
-await make("career", (L, c) =>
-  panel({
-    dots: true,
-    lines: [cmdLine(L, "git log --oneline career"), ...profile.career.flatMap(([y, t], k) =>
-      wrap(t, cols(L) - 8).map((part, i) => (i ? { indent: 8, segs: [seg(part)] } : { gap: k ? 0 : 8, segs: [seg("* ", "prompt"), seg(y + "  ", "key", 800), seg(part)] }))
-    )],
-    L, c, label: profile.career.map((r) => r.join(" ")).join(". "),
-  })
-);
-
-const tips = profile.tipTopics.map((topic) => ({ topic, g: matchTip(topic, turbo.guides) }));
-for (const [i, { g }] of tips.entries())
-  await make(`tip-${i}`, (L, c) => panel({ lines: [...wrap(g.title, cols(L)).map((t) => ({ segs: [seg(t, "fg", 800)] })), { segs: [seg("Read on TurboAI.dev →", "dim")] }], L, c, label: g.title }));
-
-// project cards: fixed 390 px, fit both layouts
-async function card(p, c) {
-  const L = { w: 390, fs: 13.5 };
-  const hl = (s) => {
-    const segs = [];
-    let rest = s;
-    for (const h of p.hi) {
-      const k = rest.indexOf(h);
-      if (k >= 0) { segs.push(seg(rest.slice(0, k), "dim"), seg(h, "ok", 800)); rest = rest.slice(k + h.length); }
-    }
-    return [...segs, seg(rest, "dim")];
-  };
-  const lines = [
-    { fs: 16, segs: [seg(p.repo, "key", 800), seg("  — " + p.meta, "dim")] },
-    { gap: 4, segs: [seg(p.lines[0])] },
-    ...p.lines.slice(1).map((l) => ({ segs: hl(l) })),
-  ];
-  return panel({ lines, L, c, dots: true, label: `${p.repo}: ${p.lines.join(" ")}` });
-}
-const cards = new Map();
-for (const p of profile.projects) {
-  const v = {};
-  for (const [tn, c] of Object.entries(THEMES)) v[tn] = await card(p, c);
-  cards.set(p.repo, v);
-}
 
 // ---------- write ----------
 await rm(new URL("svg/", root), { recursive: true, force: true });
 await mkdir(new URL("svg/", root), { recursive: true });
 for (const [name, v] of out) for (const ln in v) for (const tn in v[ln]) await writeFile(new URL(`svg/${name}-${ln}-${tn}.svg`, root), v[ln][tn]);
-for (const [name, v] of cards) for (const tn in v) await writeFile(new URL(`svg/card-${name}-${tn}.svg`, root), v[tn]);
 
 const alt = (s) => xml(s.replace(/\s+/g, " "));
 const pic = (name, label) =>
@@ -197,14 +124,6 @@ const block = (...items) => `<p>\n${items.join("<br>\n")}\n</p>`;
 
 const R = [];
 R.push(block(link("https://turboai.dev/trackers", pic("hero", `${profile.headline.join(" ")} ${profile.about.join(". ")}`))), "");
-R.push(block(link(`https://github.com/${profile.login}?tab=repositories`, pic("h-shipped", "$ ls ~/shipped"))));
-R.push("<p>\n" + profile.projects.map((p) => link(`https://github.com/${profile.login}/${p.repo}`, `<picture><source media="(prefers-color-scheme: dark)" srcset="svg/card-${p.repo}-dark.svg"><img src="svg/card-${p.repo}-light.svg" alt="${alt(p.repo + ": " + p.lines.join(" "))}" width="336"></picture>`)).join("\n") + "\n</p>", "");
 R.push(block(link("https://turboai.dev", pic("turboai", `turboai --help: ${profile.turboai.map((t) => t.text).join(". ")}`))), "");
-if (now.length) R.push(block(link(`https://github.com/${profile.login}?tab=repositories`, pic("now", `Recent pushes: ${now.map((n) => n.repo).join(", ")}`))), "");
-R.push(block(link(profile.linkedin, pic("career", `Career: ${profile.career.map((r) => r.join(" ")).join(". ")}`))), "");
-R.push("", block(link("https://turboai.dev", pic("h-tips", "$ /tip"))), "");
-for (const [i, { topic, g }] of tips.entries())
-  R.push(`<details><summary><code>/tip ${topic}</code></summary>\n\n${link(g.link, pic(`tip-${i}`, g.title))}\n\n</details>`);
-R.push("", `<sub>Rebuilt daily by a GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts.</sub>`, "");
 await writeFile(new URL("README.md", root), R.join("\n"));
-console.log(`built README.md + ${out.size * 4 + cards.size * 2} svgs`);
+console.log(`built README.md + ${out.size * 4} svgs`);
