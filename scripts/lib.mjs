@@ -52,7 +52,9 @@ export function matchTip(topic, guides) {
 export function wrap(text, width) {
   const out = [];
   let line = "";
-  for (const w of text.split(/\s+/)) {
+  // Keep separators like "·" at the end of a line, never at the start.
+  const words = text.split(/\s+/).reduce((acc, w) => (w === "·" && acc.length ? [...acc.slice(0, -1), acc.at(-1) + " ·"] : [...acc, w]), []);
+  for (const w of words) {
     if (line && (line + " " + w).length > width) { out.push(line); line = w; }
     else line = line ? line + " " + w : w;
   }
