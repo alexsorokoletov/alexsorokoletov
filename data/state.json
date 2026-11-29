@@ -4,7 +4,12 @@
   "scores": {},
   "answered": {}
  },
- "tips": [],
+ "tips": [
+  {
+   "topic": "goal",
+   "link": "https://www.turboai.dev/blog/claude-code-goal-command-guide"
+  }
+ ],
  "now": [
   {
    "repo": "bopbop",
