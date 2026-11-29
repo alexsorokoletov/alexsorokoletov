@@ -1,31 +1,115 @@
 {
   "login": "alexsorokoletov",
-  "headline": ["I build the UI people use,", "and make coding agents do more with less."],
+  "headline": [
+    "I build the UI people use,",
+    "and make coding agents do more with less."
+  ],
   "about": [
-    "**Principal Engineer** · React · Next.js · TypeScript",
-    "**AI coding agents** · MCP servers · Claude Code skills",
-    "I write the [AI coding CLI trackers](https://www.turboai.dev/trackers) at TurboAI.dev: every Claude Code, Codex CLI, Gemini CLI and OpenCode release, analyzed",
+    "Principal Engineer · React · Next.js · TypeScript",
+    "AI coding agents · MCP servers · Claude Code skills",
+    "I write the AI coding CLI trackers at TurboAI.dev: every Claude Code, Codex CLI, Gemini CLI and OpenCode release, analyzed",
     "Microsoft MVP 2013–2016 · co-founder of DreamTeam Mobile"
   ],
   "projects": [
-    { "repo": "bopbop", "meta": "MCP · JavaScript", "lines": ["Your real Chrome for any AI agent.", "tokens/task  30.5k vs 84.8k–109.9k", "success      32/32 · 3.2 calls · $0.025"], "hi": ["30.5k", "32/32"] },
-    { "repo": "openbp", "meta": "Swift · iOS · BLE", "lines": ["BP monitor → Apple Health.", "Your data skips the manufacturer.", "no account · no cloud · BLS 0x1810"], "hi": [] },
-    { "repo": "gtx16-fp16", "meta": "CUDA · Python", "lines": ["fp16 matmul that works on GTX 16xx.", "4096³  6.41 TFLOPS vs 0.50 cuBLAS fp16", "≈13× faster than PyTorch fp16"], "hi": ["6.41"] },
-    { "repo": "depth", "meta": "Claude Code skill", "lines": ["Deeper version of any task.", "4 questions, then a rewritten prompt", "npx skills add alexsorokoletov/depth"], "hi": [] }
+    {
+      "repo": "bopbop",
+      "meta": "MCP · JavaScript",
+      "lines": [
+        "Your real Chrome for any AI agent.",
+        "tokens/task  30.5k vs 84.8k–109.9k",
+        "success      32/32 · 3.2 calls · $0.025"
+      ],
+      "hi": [
+        "30.5k",
+        "32/32"
+      ]
+    },
+    {
+      "repo": "openbp",
+      "meta": "Swift · iOS · BLE",
+      "lines": [
+        "BP monitor → Apple Health.",
+        "Your data skips the manufacturer.",
+        "no account · no cloud · BLS 0x1810"
+      ],
+      "hi": []
+    },
+    {
+      "repo": "gtx16-fp16",
+      "meta": "CUDA · Python",
+      "lines": [
+        "fp16 matmul that works on GTX 16xx.",
+        "4096³  6.41 TFLOPS vs 0.50 cuBLAS fp16",
+        "≈13× faster than PyTorch fp16"
+      ],
+      "hi": [
+        "6.41"
+      ]
+    },
+    {
+      "repo": "depth",
+      "meta": "Claude Code skill",
+      "lines": [
+        "Deeper version of any task.",
+        "4 questions, then a rewritten prompt",
+        "npx skills add alexsorokoletov/depth"
+      ],
+      "hi": []
+    }
   ],
   "turboai": [
-    { "cmd": "trackers", "url": "https://www.turboai.dev/trackers", "text": "AI Coding CLI Version Trackers: every release, analyzed" },
-    { "cmd": "harness", "url": "https://www.turboai.dev/harness", "text": "The AI Coding Harness Guide: setup, context, permissions" },
-    { "cmd": "docs", "url": "https://www.turboai.dev/docs", "text": "AI Coding CLI Reference: hooks, config, permissions" }
+    {
+      "cmd": "trackers",
+      "url": "https://turboai.dev/trackers",
+      "text": "AI Coding CLI Version Trackers: every release, analyzed"
+    },
+    {
+      "cmd": "harness",
+      "url": "https://turboai.dev/harness",
+      "text": "The AI Coding Harness Guide: setup, context, permissions"
+    },
+    {
+      "cmd": "docs",
+      "url": "https://turboai.dev/docs",
+      "text": "AI Coding CLI Reference: hooks, config, permissions"
+    }
   ],
-  "tipTopics": ["subagents", "goal", "mcp skills", "codex plan", "opencode install"],
+  "tipTopics": [
+    "subagents",
+    "goal",
+    "mcp skills",
+    "codex plan",
+    "opencode install"
+  ],
   "career": [
-    ["2026", "bopbop, depth, gtx16-fp16, openbp · TurboAI.dev"],
-    ["2022", "Principal Engineer, Zillow"],
-    ["2021", "joined Zillow"],
-    ["2021", "started building with the OpenAI API"],
-    ["2014", "Sochi Winter Olympics app"],
-    ["2013", "Microsoft MVP (to 2016)"],
-    ["2011", "co-founded DreamTeam Mobile · Windows Phone"]
-  ]
+    [
+      "2026",
+      "bopbop, depth, gtx16-fp16, openbp · TurboAI.dev"
+    ],
+    [
+      "2022",
+      "Principal Engineer, Zillow"
+    ],
+    [
+      "2021",
+      "joined Zillow"
+    ],
+    [
+      "2021",
+      "started building with the OpenAI API"
+    ],
+    [
+      "2014",
+      "Sochi Winter Olympics app"
+    ],
+    [
+      "2013",
+      "Microsoft MVP (to 2016)"
+    ],
+    [
+      "2011",
+      "co-founded DreamTeam Mobile · Windows Phone"
+    ]
+  ],
+  "linkedin": "https://www.linkedin.com/in/alexsorokoletov/"
 }

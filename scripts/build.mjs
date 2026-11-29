@@ -1,121 +1,198 @@
 // Builds svg/*.svg and README.md from data/*.json. Run: node scripts/build.mjs
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+// No backend: every section is a terminal-style SVG; the quiz and tips use native <details>.
+import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import subsetFont from "subset-font";
-import { xml, issueLink, HARNESSES } from "./lib.mjs";
+import { xml, wrap, pickQuestion, matchTip, HARNESSES } from "./lib.mjs";
 
 const root = new URL("..", import.meta.url);
 const rd = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
 const profile = await rd("data/profile.json");
 const turbo = await rd("data/turboai.json");
 const state = await rd("data/state.json");
+const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 
 const THEMES = {
-  light: { bg: "#fbfaf7", fg: "#2a2622", dim: "#8a8279", prompt: "#b4531a", ok: "#2e7d4f", key: "#5b4bb7", border: "#e4ded4" },
-  dark: { bg: "#16130f", fg: "#ece4d8", dim: "#8f8579", prompt: "#f08a4b", ok: "#6fcf97", key: "#a99bff", border: "#2c261f" },
+  light: { bg: "#fbfaf7", fg: "#2a2622", dim: "#857d74", prompt: "#b4531a", ok: "#2e7d4f", bad: "#b42318", key: "#5b4bb7", border: "#e4ded4" },
+  dark: { bg: "#16130f", fg: "#ece4d8", dim: "#9a9084", prompt: "#f08a4b", ok: "#6fcf97", bad: "#ff8a7a", key: "#a99bff", border: "#2c261f" },
 };
+// wide = desktop README column; narrow = phones (picked with a max-width media query).
+const LAYOUTS = { wide: { w: 680, fs: 15, big: 25 }, narrow: { w: 360, fs: 14, big: 19 } };
+const PAD = 20;
+const cols = (L, fs = L.fs) => Math.floor((L.w - 2 * PAD) / (fs * 0.6));
 const FONT = "JBM, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const FILES = { 400: "JetBrainsMono-Regular.ttf", 800: "JetBrainsMono-ExtraBold.ttf" };
 
-async function fontCss(text, weights) {
-  const chars = [...new Set(text + "0123456789")].join("");
+const fontCache = new Map();
+async function fontCss(text) {
+  const chars = [...new Set(text + "0123456789 ")].sort().join("");
+  if (fontCache.has(chars)) return fontCache.get(chars);
   let css = "";
-  for (const [w, file] of weights) {
-    const buf = await readFile(new URL(`fonts/${file}`, root));
-    const sub = await subsetFont(buf, chars, { targetFormat: "woff2", noLayoutClosure: true });
+  for (const [w, file] of Object.entries(FILES)) {
+    const sub = await subsetFont(await readFile(new URL(`fonts/${file}`, root)), chars, { targetFormat: "woff2", noLayoutClosure: true });
     css += `@font-face{font-family:JBM;font-weight:${w};src:url(data:font/woff2;base64,${sub.toString("base64")}) format("woff2")}`;
   }
+  fontCache.set(chars, css);
   return css;
 }
 
-const frame = (w, h, c, body, css, label) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${xml(label)}">
-<style>${css}text{font-family:${FONT}}</style>
-<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>
-<circle cx="20" cy="18" r="5" fill="${c.border}"/><circle cx="36" cy="18" r="5" fill="${c.border}"/><circle cx="52" cy="18" r="5" fill="${c.border}"/>
-${body}
+// A line = array of segments {t, c (theme color key), w (weight)}; line options: fs, gap (extra space above), cls.
+const seg = (t, c = "fg", w = 400) => ({ t, c, w });
+
+async function panel({ lines, L, c, dots = false, label, extraCss = "" }) {
+  let y = dots ? 34 : 12;
+  const els = [];
+  for (const ln of lines) {
+    const fs = ln.fs || L.fs;
+    y += (ln.gap || 0) + Math.round(fs * 1.55);
+    let x = PAD + (ln.indent || 0) * fs * 0.6;
+    const spans = ln.segs.map((s) => `<tspan fill="${c[s.c]}"${s.w !== 400 ? ` font-weight="${s.w}"` : ""}>${xml(s.t)}</tspan>`).join("");
+    els.push(`<text${ln.cls ? ` class="${ln.cls}"` : ""}${ln.style ? ` style="${ln.style}"` : ""} x="${x}" y="${y}" font-size="${fs}" xml:space="preserve">${spans}</text>`);
+  }
+  const h = y + 16;
+  const text = lines.flatMap((l) => l.segs.map((s) => s.t)).join("");
+  const dotEls = dots ? [20, 36, 52].map((cx) => `<circle cx="${cx}" cy="18" r="5" fill="${c.border}"/>`).join("") : "";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${L.w}" height="${h}" viewBox="0 0 ${L.w} ${h}" role="img" aria-label="${xml(label)}">
+<style>${await fontCss(text)}text{font-family:${FONT}}${extraCss}</style>
+<rect x="0.5" y="0.5" width="${L.w - 1}" height="${h - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>${dotEls}
+${els.join("\n")}
 </svg>`;
+}
 
-async function hero(c) {
-  const [h1, h2] = profile.headline;
+// key + text with a hanging indent (wide) or key on its own line (narrow)
+function kv(key, text, L, { keyColor = "key", textColor = "fg", keyW = 11 } = {}) {
+  const n = cols(L);
+  if (L === LAYOUTS.wide) {
+    return wrap(text, n - keyW).map((t, i) => ({ segs: [seg(i ? "" : key.padEnd(keyW), keyColor, 800), seg(i ? " ".repeat(keyW) + t : t, textColor)] }));
+  }
+  return [{ segs: [seg(key, keyColor, 800)] }, ...wrap(text, n - 2).map((t) => ({ indent: 2, segs: [seg(t, textColor)] }))];
+}
+
+const out = new Map(); // name -> {layout:{theme:svg}}
+async function make(name, build) {
+  const v = {};
+  for (const [ln, L] of Object.entries(LAYOUTS)) {
+    v[ln] = {};
+    for (const [tn, c] of Object.entries(THEMES)) v[ln][tn] = await build(L, c);
+  }
+  out.set(name, v);
+}
+
+// ---------- sections ----------
+const typing = `.ty{animation:ty 1s steps(28,end) both}@keyframes ty{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}.fi{animation:fi .6s ease-out both}@keyframes fi{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.ty,.fi{animation:none}}`;
+await make("hero", (L, c) => {
+  let t = 0.2;
+  const step = (cls, d) => { const s = `animation-delay:${t.toFixed(1)}s`; t += d; return { cls, style: s }; };
   const lines = [
-    { y: 56, size: 15, w: 400, fill: c.dim, t: "~/alex $ claude", at: 0.2 },
-    { y: 84, size: 15, w: 400, fill: c.fg, t: "> who is alexsorokoletov?", at: 1.0, p: true },
-    { y: 132, size: 25, w: 800, fill: c.fg, t: h1, at: 2.0 },
-    { y: 166, size: 25, w: 800, fill: c.fg, t: h2, at: 2.8 },
+    { ...step("ty", 0.8), segs: [seg("~/alex $ claude", "dim")] },
+    { ...step("ty", 0.9), segs: [seg("> ", "prompt"), seg("who is alexsorokoletov?")] },
   ];
-  const all = lines.map((l) => l.t).join("");
-  const css =
-    (await fontCss(all, [[400, "JetBrainsMono-Regular.ttf"], [800, "JetBrainsMono-ExtraBold.ttf"]])) +
-    `.ln{animation:type 1s steps(30,end) both}@keyframes type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}` +
-    `.cur{animation:blink 1s step-end infinite}@keyframes blink{50%{opacity:0}}` +
-    `@media (prefers-reduced-motion:reduce){.ln,.cur{animation:none}}`;
-  const body =
-    lines
-      .map((l) => {
-        const txt = l.p ? `<tspan fill="${c.prompt}">&gt;</tspan>${xml(l.t.slice(1))}` : xml(l.t);
-        return `<text class="ln" style="animation-delay:${l.at}s" x="24" y="${l.y}" font-size="${l.size}" font-weight="${l.w}" fill="${l.fill}">${txt}</text>`;
-      })
-      .join("\n") + `\n<rect class="cur" x="24" y="182" width="12" height="18" fill="${c.prompt}"/>`;
-  return frame(680, 214, c, body, css, `${h1} ${h2}`);
+  const head = profile.headline.join(" ");
+  wrap(head, cols(L, L.big)).forEach((h, i) => lines.push({ ...step("ty", 0.7), fs: L.big, gap: i ? 0 : 8, segs: [seg(h, "fg", 800)] }));
+  profile.about.forEach((a, i) =>
+    wrap(a, cols(L) - 2).forEach((p, j) => lines.push({ ...step("fi", 0.25), gap: i === 0 && j === 0 ? 10 : 0, indent: j ? 2 : 0, segs: j ? [seg(p, "dim")] : [seg("● ", "ok"), seg(p, "dim")] }))
+  );
+  return panel({ lines, L, c, dots: true, label: `${head} ${profile.about.join(". ")}`, extraCss: typing });
+});
+
+const header = (name, cmd, note = "") =>
+  make(name, (L, c) => panel({ lines: [{ segs: [seg("$ ", "prompt", 800), seg(cmd, "fg", 800), seg(note ? "  " + note : "", "dim")] }], L, c, label: `$ ${cmd}` }));
+
+await header("h-shipped", "ls ~/shipped");
+await header("h-turboai", "turboai --help", "AI coding CLIs, tracked");
+await header("h-now", "git log --since=14.days");
+await header("h-career", "git log --oneline career");
+await header("h-play", "play", "click an answer");
+
+const turboRows = profile.turboai.map((t) => ({ ...t, name: `t-${t.cmd}` }));
+for (const t of turboRows) await make(t.name, (L, c) => panel({ lines: kv(t.cmd, t.text, L), L, c, label: `${t.cmd}: ${t.text}` }));
+const weekly = turbo.guides.slice(0, 3);
+for (const [i, g] of weekly.entries()) await make(`t-week-${i}`, (L, c) => panel({ lines: kv(g.date.slice(5), g.title, L, { keyColor: "dim", keyW: 7 }), L, c, label: g.title }));
+
+const now = state.now || [];
+for (const [i, n] of now.entries())
+  await make(`now-${i}`, (L, c) => panel({ lines: kv(n.repo, `${n.date.slice(5)} · ${n.description}`, L, { keyW: 13, textColor: "dim" }), L, c, label: `${n.repo}: ${n.description}` }));
+
+await make("career", (L, c) =>
+  panel({ lines: profile.career.map(([y, t]) => ({ segs: [seg("* ", "prompt"), seg(y + "  ", "key", 800), seg(t)] })), L, c, label: profile.career.map((r) => r.join(" ")).join(". ") })
+);
+
+const q = pickQuestion(turbo.bank, today);
+await make("quiz", (L, c) =>
+  panel({
+    lines: [{ segs: [seg("Which coding agent shipped this release?", "fg", 800)] }, ...wrap(`“${q.clue}”`, cols(L)).map((t, i) => ({ gap: i ? 0 : 4, segs: [seg(t, "dim")] }))],
+    L, c, label: `Which coding agent shipped this release? ${q.clue}`,
+  })
+);
+for (const h of HARNESSES) {
+  const right = h === q.harness;
+  await make(`a-${h.replace(/\s/g, "")}`, (L, c) =>
+    panel({
+      lines: right
+        ? [{ segs: [seg("✓ ", "ok", 800), seg(`${h} ${q.version}`, "ok", 800)] }, ...wrap("Read the release notes on TurboAI.dev →", cols(L)).map((t) => ({ segs: [seg(t, "dim")] }))]
+        : [{ segs: [seg("✗ ", "bad", 800), seg(`Not ${h}. Try another one.`, "dim")] }],
+      L, c, label: right ? `Correct: ${h} ${q.version}` : `Not ${h}`,
+    })
+  );
 }
 
+const tips = profile.tipTopics.map((topic) => ({ topic, g: matchTip(topic, turbo.guides) }));
+for (const [i, { g }] of tips.entries())
+  await make(`tip-${i}`, (L, c) => panel({ lines: [...wrap(g.title, cols(L)).map((t) => ({ segs: [seg(t, "fg", 800)] })), { segs: [seg("Read on TurboAI.dev →", "dim")] }], L, c, label: g.title }));
+
+// project cards: fixed 390 px, fit both layouts
 async function card(p, c) {
-  const head = `${p.repo}  — ${p.meta}`;
-  const css = await fontCss(head + p.lines.join(""), [[400, "JetBrainsMono-Regular.ttf"], [800, "JetBrainsMono-ExtraBold.ttf"]]);
-  const hl = (s, i) => {
-    let out = xml(s);
-    for (const h of p.hi) out = out.replace(xml(h), `<tspan fill="${c.ok}" font-weight="800">${xml(h)}</tspan>`);
-    return `<text x="20" y="${82 + i * 22}" font-size="13.5" fill="${i === 0 ? c.fg : c.dim}">${out}</text>`;
+  const L = { w: 390, fs: 13.5 };
+  const hl = (s) => {
+    const segs = [];
+    let rest = s;
+    for (const h of p.hi) {
+      const k = rest.indexOf(h);
+      if (k >= 0) { segs.push(seg(rest.slice(0, k), "dim"), seg(h, "ok", 800)); rest = rest.slice(k + h.length); }
+    }
+    return [...segs, seg(rest, "dim")];
   };
-  const body =
-    `<text x="20" y="54" font-size="16" font-weight="800" fill="${c.key}">${xml(p.repo)}<tspan font-weight="400" font-size="13" fill="${c.dim}">  — ${xml(p.meta)}</tspan></text>\n` +
-    p.lines.map(hl).join("\n");
-  return frame(390, 152, c, body, css, alt(p));
+  const lines = [
+    { fs: 16, segs: [seg(p.repo, "key", 800), seg("  — " + p.meta, "dim")] },
+    { gap: 4, segs: [seg(p.lines[0])] },
+    ...p.lines.slice(1).map((l) => ({ segs: hl(l) })),
+  ];
+  return panel({ lines, L, c, dots: true, label: `${p.repo}: ${p.lines.join(" ")}` });
+}
+const cards = new Map();
+for (const p of profile.projects) {
+  const v = {};
+  for (const [tn, c] of Object.entries(THEMES)) v[tn] = await card(p, c);
+  cards.set(p.repo, v);
 }
 
-const alt = (p) => `${p.repo}: ${p.lines.map((l) => l.replace(/\s+/g, " ").replace(/\.$/, "")).join(". ")}`;
-const pic = (name, alt, width) =>
-  `<picture><source media="(prefers-color-scheme: dark)" srcset="svg/${name}-dark.svg"><img src="svg/${name}-light.svg" alt="${xml(alt)}" width="${width}"></picture>`;
-
-function readme() {
-  const L = [];
-  const [h1, h2] = profile.headline;
-  L.push(pic("hero", `${h1} ${h2}`, 680), "");
-  L.push(...profile.about.map((a) => `- ${a}`), "");
-  L.push("### `$ ls ~/shipped`", "", "<p>");
-  for (const p of profile.projects) L.push(`<a href="https://github.com/${profile.login}/${p.repo}">${pic("card-" + p.repo, alt(p), 390)}</a>`);
-  L.push("</p>", "");
-  L.push("### `$ turboai --help`", "");
-  for (const t of profile.turboai) L.push(`- [\`${t.cmd}\`](${t.url}) ${t.text}`);
-  L.push("", "<sub>tips this week</sub>", "");
-  for (const g of turbo.guides.slice(0, 3)) L.push(`- [${g.title}](${g.link})`);
-  L.push("");
-  if (state.now?.length) {
-    L.push("### `$ git log --since=14.days`", "");
-    for (const n of state.now) L.push(`- \`${n.date}\` [**${n.repo}**](https://github.com/${profile.login}/${n.repo})${n.description ? " · " + n.description : ""}`);
-    L.push("");
-  }
-  L.push("### `$ git log --oneline career`", "", "```text");
-  for (const [y, t] of profile.career) L.push(`* ${y}  ${t}`);
-  L.push("```", "");
-  L.push("### `$ play`", "");
-  const q = turbo.bank.find((b) => b.id === state.quiz.current) || turbo.bank[0];
-  if (q) {
-    L.push("**Which coding agent shipped this release?**", "", `> “${q.clue}”`, "");
-    L.push(HARNESSES.map((h) => `[\`${h}\`](${issueLink(`quiz: ${q.id} ${h}`)})`).join(" · "), "");
-    const top = Object.entries(state.quiz.scores).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    if (top.length) L.push(`<sub>top players: ${top.map(([u, s]) => `@${u} ${s}`).join(" · ")}</sub>`, "");
-  }
-  L.push("**Ask for a tip** (a bot replies with a TurboAI.dev guide)", "");
-  L.push(profile.tipTopics.map((t) => `[\`/tip ${t}\`](${issueLink("tip: " + t)})`).join(" · "), "");
-  if (state.tips.length) L.push(`<sub>last tips served: ${state.tips.map((t) => `[${t.topic}](${t.link})`).join(" · ")}</sub>`, "");
-  L.push("<sub>Picking an answer opens a GitHub issue with the title filled in. A GitHub Action replies and closes it. Source: <code>scripts/</code>.</sub>", "");
-  return L.join("\n");
-}
-
+// ---------- write ----------
+await rm(new URL("svg/", root), { recursive: true, force: true });
 await mkdir(new URL("svg/", root), { recursive: true });
-for (const [name, c] of Object.entries(THEMES)) {
-  await writeFile(new URL(`svg/hero-${name}.svg`, root), await hero(c));
-  for (const p of profile.projects) await writeFile(new URL(`svg/card-${p.repo}-${name}.svg`, root), await card(p, c));
+for (const [name, v] of out) for (const ln in v) for (const tn in v[ln]) await writeFile(new URL(`svg/${name}-${ln}-${tn}.svg`, root), v[ln][tn]);
+for (const [name, v] of cards) for (const tn in v) await writeFile(new URL(`svg/card-${name}-${tn}.svg`, root), v[tn]);
+
+const alt = (s) => xml(s.replace(/\s+/g, " "));
+const pic = (name, label) =>
+  `<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/${name}-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/${name}-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/${name}-wide-dark.svg"><img src="svg/${name}-wide-light.svg" alt="${alt(label)}" width="680"></picture>`;
+const link = (href, inner) => `<a href="${href}">${inner}</a>`;
+const block = (...items) => `<p>\n${items.join("<br>\n")}\n</p>`;
+
+const R = [];
+R.push(block(link("https://turboai.dev/trackers", pic("hero", `${profile.headline.join(" ")} ${profile.about.join(". ")}`))), "");
+R.push(block(link(`https://github.com/${profile.login}?tab=repositories`, pic("h-shipped", "$ ls ~/shipped"))));
+R.push("<p>\n" + profile.projects.map((p) => link(`https://github.com/${profile.login}/${p.repo}`, `<picture><source media="(prefers-color-scheme: dark)" srcset="svg/card-${p.repo}-dark.svg"><img src="svg/card-${p.repo}-light.svg" alt="${alt(p.repo + ": " + p.lines.join(" "))}" width="336"></picture>`)).join("\n") + "\n</p>", "");
+R.push(block(link("https://turboai.dev", pic("h-turboai", "$ turboai --help")), ...turboRows.map((t) => link(t.url, pic(t.name, `${t.cmd}: ${t.text}`))), ...weekly.map((g, i) => link(g.link, pic(`t-week-${i}`, g.title)))), "");
+if (now.length) R.push(block(link(`https://github.com/${profile.login}?tab=repositories`, pic("h-now", "$ git log --since=14.days")), ...now.map((n, i) => link(`https://github.com/${profile.login}/${n.repo}`, pic(`now-${i}`, `${n.repo}: ${n.description}`)))), "");
+R.push(block(link(profile.linkedin, pic("h-career", "$ git log --oneline career")), link(profile.linkedin, pic("career", "career"))), "");
+R.push(block(link("https://turboai.dev/trackers", pic("h-play", "$ play")), link("https://turboai.dev/trackers", pic("quiz", `Which coding agent shipped this release? ${q.clue}`))), "");
+for (const h of HARNESSES) {
+  const right = h === q.harness;
+  R.push(`<details><summary><code>${h}</code></summary>\n\n${link(right ? q.link : "https://turboai.dev/trackers", pic(`a-${h.replace(/\s/g, "")}`, right ? `Correct: ${h}` : `Not ${h}`))}\n\n</details>`);
 }
-await writeFile(new URL("README.md", root), readme());
-console.log("built README.md + svg/");
+R.push("");
+R.push("<p></p>");
+for (const [i, { topic, g }] of tips.entries())
+  R.push(`<details><summary><code>/tip ${topic}</code></summary>\n\n${link(g.link, pic(`tip-${i}`, g.title))}\n\n</details>`);
+R.push("", `<sub>New question every day. Built by a scheduled GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts. No tracking, nothing to sign in to.</sub>`, "");
+await writeFile(new URL("README.md", root), R.join("\n"));
+console.log(`built README.md + ${out.size * 4 + cards.size * 2} svgs (question: ${q.harness})`);

@@ -1,7 +1,7 @@
 name: refresh
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "7 0 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -25,7 +25,6 @@ jobs:
       - name: refresh and push (retry on race with play)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          QUIZ_SALT: ${{ secrets.QUIZ_SALT }}
         run: |
           git config user.name "profile-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
