@@ -1,6 +1,6 @@
-// Scheduled refresh: TurboAI RSS -> guides + quiz bank; GitHub public pushes -> "now". Then rebuild.
+// Scheduled refresh: TurboAI RSS -> guides; GitHub public pushes -> "now". Then rebuild.
 import { readFile, writeFile } from "node:fs/promises";
-import { parseRss, classify, buildQuiz } from "./lib.mjs";
+import { parseRss, classify } from "./lib.mjs";
 
 const root = new URL("..", import.meta.url);
 const statePath = new URL("data/state.json", root);
@@ -9,9 +9,8 @@ const state = JSON.parse(await readFile(statePath, "utf8").catch(() => "{}"));
 const rss = await (await fetch("https://turboai.dev/rss.xml")).text();
 const items = parseRss(rss).map(classify);
 const guides = items.filter((i) => i.kind === "guide").slice(0, 30).map(({ title, link, date }) => ({ title, link, date }));
-const bank = buildQuiz(items);
-if (!guides.length || !bank.length) throw new Error("RSS returned no guides or no release notes");
-await writeFile(new URL("data/turboai.json", root), JSON.stringify({ guides, bank }, null, 1) + "\n");
+if (!guides.length) throw new Error("RSS returned no guides");
+await writeFile(new URL("data/turboai.json", root), JSON.stringify({ guides }, null, 1) + "\n");
 
 const headers = { "User-Agent": "profile-readme-refresh", Accept: "application/vnd.github+json" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;

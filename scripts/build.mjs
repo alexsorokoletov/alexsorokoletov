@@ -1,15 +1,14 @@
 // Builds svg/*.svg and README.md from data/*.json. Run: node scripts/build.mjs
-// No backend: every section is a terminal-style SVG; the quiz and tips use native <details>.
+// No backend: every section is a terminal-style SVG; tips use native <details>.
 import { readFile, writeFile, mkdir, rm } from "node:fs/promises";
 import subsetFont from "subset-font";
-import { xml, wrap, pickQuestion, matchTip, HARNESSES } from "./lib.mjs";
+import { xml, wrap, matchTip } from "./lib.mjs";
 
 const root = new URL("..", import.meta.url);
 const rd = async (p) => JSON.parse(await readFile(new URL(p, root), "utf8"));
 const profile = await rd("data/profile.json");
 const turbo = await rd("data/turboai.json");
 const state = await rd("data/state.json");
-const today = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
 
 const THEMES = {
   light: { bg: "#fbfaf7", fg: "#2a2622", dim: "#857d74", prompt: "#b4531a", ok: "#2e7d4f", bad: "#b42318", key: "#5b4bb7", border: "#e4ded4" },
@@ -154,26 +153,6 @@ await make("career", (L, c) =>
   })
 );
 
-const q = pickQuestion(turbo.bank, today);
-await make("quiz", (L, c) =>
-  panel({
-    dots: true,
-    lines: [cmdLine(L, "play", "question of the day"), ...wrap("Which coding agent shipped this release?", cols(L)).map((t, i) => ({ gap: i ? 0 : 8, segs: [seg(t, "fg", 800)] })), ...wrap(`“${q.clue}”`, cols(L)).map((t, i) => ({ gap: i ? 0 : 4, segs: [seg(t, "dim")] }))],
-    L, c, label: `Which coding agent shipped this release? ${q.clue}`,
-  })
-);
-for (const h of HARNESSES) {
-  const right = h === q.harness;
-  await make(`a-${h.replace(/\s/g, "")}`, (L, c) =>
-    panel({
-      lines: right
-        ? [{ segs: [seg("✓ ", "ok", 800), seg(`${h} ${q.version}`, "ok", 800)] }, ...wrap("Read the release notes on TurboAI.dev →", cols(L)).map((t) => ({ segs: [seg(t, "dim")] }))]
-        : [{ segs: [seg("✗ ", "bad", 800), seg(`Not ${h}. Try another one.`, "dim")] }],
-      L, c, label: right ? `Correct: ${h} ${q.version}` : `Not ${h}`,
-    })
-  );
-}
-
 const tips = profile.tipTopics.map((topic) => ({ topic, g: matchTip(topic, turbo.guides) }));
 for (const [i, { g }] of tips.entries())
   await make(`tip-${i}`, (L, c) => panel({ lines: [...wrap(g.title, cols(L)).map((t) => ({ segs: [seg(t, "fg", 800)] })), { segs: [seg("Read on TurboAI.dev →", "dim")] }], L, c, label: g.title }));
@@ -223,15 +202,9 @@ R.push("<p>\n" + profile.projects.map((p) => link(`https://github.com/${profile.
 R.push(block(link("https://turboai.dev", pic("turboai", `turboai --help: ${profile.turboai.map((t) => t.text).join(". ")}`))), "");
 if (now.length) R.push(block(link(`https://github.com/${profile.login}?tab=repositories`, pic("now", `Recent pushes: ${now.map((n) => n.repo).join(", ")}`))), "");
 R.push(block(link(profile.linkedin, pic("career", `Career: ${profile.career.map((r) => r.join(" ")).join(". ")}`))), "");
-R.push(block(link("https://turboai.dev/trackers", pic("quiz", `Question of the day: which coding agent shipped this release? ${q.clue}`))), "");
-for (const h of HARNESSES) {
-  const right = h === q.harness;
-  R.push(`<details><summary><code>${h}</code></summary>\n\n${link(right ? q.link : "https://turboai.dev/trackers", pic(`a-${h.replace(/\s/g, "")}`, right ? `Correct: ${h}` : `Not ${h}`))}\n\n</details>`);
-}
-R.push("");
 R.push("", block(link("https://turboai.dev", pic("h-tips", "$ /tip"))), "");
 for (const [i, { topic, g }] of tips.entries())
   R.push(`<details><summary><code>/tip ${topic}</code></summary>\n\n${link(g.link, pic(`tip-${i}`, g.title))}\n\n</details>`);
-R.push("", `<sub>New question every day. Built by a scheduled GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts. No tracking, nothing to sign in to.</sub>`, "");
+R.push("", `<sub>Rebuilt daily by a GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts.</sub>`, "");
 await writeFile(new URL("README.md", root), R.join("\n"));
-console.log(`built README.md + ${out.size * 4 + cards.size * 2} svgs (question: ${q.harness})`);
+console.log(`built README.md + ${out.size * 4 + cards.size * 2} svgs`);

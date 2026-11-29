@@ -24,36 +24,6 @@
 <a href="https://www.linkedin.com/in/alexsorokoletov/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/career-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/career-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/career-wide-dark.svg"><img src="svg/career-wide-light.svg" alt="Career: 2026 bopbop, depth, gtx16-fp16, openbp · TurboAI.dev. 2022 Principal Engineer, Zillow. 2021 joined Zillow. 2021 started building with the OpenAI API. 2014 Sochi Winter Olympics app. 2013 Microsoft MVP (to 2016). 2011 co-founded DreamTeam Mobile · Windows Phone" width="680"></picture></a>
 </p>
 
-<p>
-<a href="https://turboai.dev/trackers"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/quiz-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/quiz-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/quiz-wide-dark.svg"><img src="svg/quiz-wide-light.svg" alt="Question of the day: which coding agent shipped this release? worktree runs, archived sessions, shared MCP pools" width="680"></picture></a>
-</p>
-
-<details><summary><code>Claude Code</code></summary>
-
-<a href="https://turboai.dev/trackers"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/a-ClaudeCode-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/a-ClaudeCode-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/a-ClaudeCode-wide-dark.svg"><img src="svg/a-ClaudeCode-wide-light.svg" alt="Not Claude Code" width="680"></picture></a>
-
-</details>
-<details><summary><code>Codex CLI</code></summary>
-
-<a href="https://turboai.dev/trackers"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/a-CodexCLI-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/a-CodexCLI-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/a-CodexCLI-wide-dark.svg"><img src="svg/a-CodexCLI-wide-light.svg" alt="Not Codex CLI" width="680"></picture></a>
-
-</details>
-<details><summary><code>Gemini CLI</code></summary>
-
-<a href="https://turboai.dev/trackers"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/a-GeminiCLI-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/a-GeminiCLI-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/a-GeminiCLI-wide-dark.svg"><img src="svg/a-GeminiCLI-wide-light.svg" alt="Not Gemini CLI" width="680"></picture></a>
-
-</details>
-<details><summary><code>OpenCode</code></summary>
-
-<a href="https://turboai.dev/blog/opencode-2-v2-2-6"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/a-OpenCode-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/a-OpenCode-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/a-OpenCode-wide-dark.svg"><img src="svg/a-OpenCode-wide-light.svg" alt="Correct: OpenCode" width="680"></picture></a>
-
-</details>
-<details><summary><code>Amp</code></summary>
-
-<a href="https://turboai.dev/trackers"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/a-Amp-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/a-Amp-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/a-Amp-wide-dark.svg"><img src="svg/a-Amp-wide-light.svg" alt="Not Amp" width="680"></picture></a>
-
-</details>
-
 
 <p>
 <a href="https://turboai.dev"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="svg/h-tips-narrow-dark.svg"><source media="(max-width: 600px)" srcset="svg/h-tips-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="svg/h-tips-wide-dark.svg"><img src="svg/h-tips-wide-light.svg" alt="$ /tip" width="680"></picture></a>
@@ -85,4 +55,4 @@
 
 </details>
 
-<sub>New question every day. Built by a scheduled GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts. No tracking, nothing to sign in to.</sub>
+<sub>Rebuilt daily by a GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts.</sub>

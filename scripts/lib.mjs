@@ -1,6 +1,4 @@
-// Pure logic: RSS parsing, quiz pick, tip match, text wrap. No I/O, so it is easy to test.
-
-export const HARNESSES = ["Claude Code", "Codex CLI", "Gemini CLI", "OpenCode", "Amp"];
+// Pure logic: RSS parsing, tip match, text wrap. No I/O, so it is easy to test.
 
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'", "#x27": "'" };
 const unescape = (s) => s.replace(/<!\[CDATA\[(.*?)\]\]>/gs, "$1").replace(/&(#?\w+);/g, (m, e) => ENT[e] ?? m).trim();
@@ -22,18 +20,6 @@ export function classify(item) {
   const m = item.title.match(RELEASE);
   if (!m) return { ...item, kind: "guide" };
   return { ...item, kind: "release", harness: m[1].replace(/ 2$/, ""), version: m[2], clue: m[3] };
-}
-
-export function buildQuiz(items) {
-  return items
-    .filter((i) => i.kind === "release" && i.clue.length <= 90)
-    .map(({ clue, harness, version, link }) => ({ clue, harness, version, link }));
-}
-
-// One question per day, same for everyone that day.
-export function pickQuestion(bank, isoDate) {
-  const day = Math.floor(Date.parse(isoDate + "T00:00:00Z") / 864e5);
-  return bank[day % bank.length];
 }
 
 export function matchTip(topic, guides) {

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { parseRss, classify, buildQuiz, pickQuestion, matchTip, xml, wrap, site } from "../scripts/lib.mjs";
+import { parseRss, classify, matchTip, xml, wrap, site } from "../scripts/lib.mjs";
 
 const RSS = `<rss><channel>
 <item><title>Codex CLI v0.172.0: GPT-6.2 Sol and Astra, a default workspace</title><link>https://www.turboai.dev/blog/codex-cli-v0-172-0</link><pubDate>Thu, 26 Nov 2026 12:00:00 GMT</pubDate></item>
@@ -29,14 +29,6 @@ test("classify splits release notes from guides, keeps version, normalizes harne
   assert.equal(guide.kind, "guide");
   assert.equal(amp.version, "2026-11-24 build");
   assert.equal(oc.harness, "OpenCode");
-});
-
-test("pickQuestion is stable for a day and changes across days", () => {
-  const bank = buildQuiz(parseRss(RSS).map(classify));
-  assert.equal(bank.length, 3);
-  assert.equal(pickQuestion(bank, "2026-11-29").clue, pickQuestion(bank, "2026-11-29").clue);
-  const seen = new Set(["2026-11-29", "2026-11-30", "2026-12-01"].map((d) => pickQuestion(bank, d).clue));
-  assert.equal(seen.size, 3);
 });
 
 test("matchTip: whole words, plural folded, falls back to newest", () => {
