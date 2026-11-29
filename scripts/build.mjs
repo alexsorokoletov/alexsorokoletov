@@ -38,24 +38,36 @@ async function fontCss(text) {
 // A line = array of segments {t, c (theme color key), w (weight)}; line options: fs, gap (extra space above), cls.
 const seg = (t, c = "fg", w = 400) => ({ t, c, w });
 
-async function panel({ lines, L, c, dots = false, label, extraCss = "" }) {
-  let y = dots ? 34 : 12;
+// shape: "all" = framed card; "top" | "mid" | "bottom" = borderless slices that stack into one window.
+function bgShape(w, h, shape, c) {
+  const r = 10;
+  if (shape === "all") return `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${r}" fill="${c.bg}" stroke="${c.border}"/>`;
+  if (shape === "top") return `<path d="M0 ${h}V${r}Q0 0 ${r} 0H${w - r}Q${w} 0 ${w} ${r}V${h}Z" fill="${c.bg}"/>`;
+  if (shape === "bottom") return `<path d="M0 0H${w}V${h - r}Q${w} ${h} ${w - r} ${h}H${r}Q0 ${h} 0 ${h - r}Z" fill="${c.bg}"/>`;
+  return `<rect width="${w}" height="${h}" fill="${c.bg}"/>`;
+}
+
+async function panel({ lines, L, c, dots = false, label, extraCss = "", shape = "all", padY = 12 }) {
+  let y = dots ? 30 : padY;
   const els = [];
   for (const ln of lines) {
     const fs = ln.fs || L.fs;
-    y += (ln.gap || 0) + Math.round(fs * 1.55);
+    const lh = Math.round(fs * 1.55);
+    y += (ln.gap || 0);
+    const base = y + Math.round(lh * 0.72);
+    y += lh;
     let x = PAD + (ln.indent || 0) * fs * 0.6;
     const chars = ln.segs.reduce((n, sg) => n + [...sg.t].length, 0);
     if (x + chars * fs * 0.6 > L.w - 12) throw new Error(`text overflows ${L.w}px panel: "${ln.segs.map((sg) => sg.t).join("")}"`);
     const spans = ln.segs.map((s) => `<tspan fill="${c[s.c]}"${s.w !== 400 ? ` font-weight="${s.w}"` : ""}>${xml(s.t)}</tspan>`).join("");
-    els.push(`<text${ln.cls ? ` class="${ln.cls}"` : ""}${ln.style ? ` style="${ln.style}"` : ""} x="${x}" y="${y}" font-size="${fs}" xml:space="preserve">${spans}</text>`);
+    els.push(`<text${ln.cls ? ` class="${ln.cls}"` : ""}${ln.style ? ` style="${ln.style}"` : ""} x="${x}" y="${base}" font-size="${fs}" xml:space="preserve">${spans}</text>`);
   }
-  const h = y + 16;
+  const h = y + padY;
   const text = lines.flatMap((l) => l.segs.map((s) => s.t)).join("");
   const dotEls = dots ? [20, 36, 52].map((cx) => `<circle cx="${cx}" cy="18" r="5" fill="${c.border}"/>`).join("") : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${L.w}" height="${h}" viewBox="0 0 ${L.w} ${h}" role="img" aria-label="${xml(label)}">
 <style>${await fontCss(text)}text{font-family:${FONT}}${extraCss}</style>
-<rect x="0.5" y="0.5" width="${L.w - 1}" height="${h - 1}" rx="10" fill="${c.bg}" stroke="${c.border}"/>${dotEls}
+${bgShape(L.w, h, shape, c)}${dotEls}
 ${els.join("\n")}
 </svg>`;
 }
@@ -176,6 +188,25 @@ for (const p of profile.projects) {
   cards.set(p.repo, v);
 }
 
+// ---------- lab: compare section styles (LAB=1) ----------
+if (process.env.LAB) {
+  const hdr = (L) => ({ segs: [seg("$ ", "prompt", 800), seg("turboai --help", "fg", 800), seg(L === LAYOUTS.wide ? "  AI coding CLIs, tracked" : "", "dim")] });
+  await make("labA", (L, c) =>
+    panel({
+      L, c, dots: true, label: "turboai --help",
+      lines: [hdr(L), ...turboRows.flatMap((t, i) => kv(t.cmd, t.text, L).map((x, j) => ({ ...x, gap: i === 0 && j === 0 ? 8 : 0 }))),
+        { gap: 10, segs: [seg("# new this week", "dim")] }, ...weekly.flatMap((g) => kv(g.date.slice(5), g.title, L, { keyColor: "dim", keyW: 7 }))],
+    })
+  );
+  const rows = [
+    { name: "labB-h", rows: (L) => [hdr(L)], shape: "top", padY: 14 },
+    ...turboRows.map((t) => ({ name: `labB-${t.cmd}`, rows: (L) => kv(t.cmd, t.text, L), href: t.url })),
+    ...weekly.map((g, i) => ({ name: `labB-w${i}`, rows: (L) => kv(g.date.slice(5), g.title, L, { keyColor: "dim", keyW: 7 }), href: g.link, last: i === weekly.length - 1 })),
+  ];
+  for (const rw of rows) await make(rw.name, (L, c) => panel({ L, c, label: rw.name, lines: rw.rows(L), shape: rw.shape || (rw.last ? "bottom" : "mid"), padY: rw.padY || 7 }));
+  globalThis.__lab = rows;
+}
+
 // ---------- write ----------
 await rm(new URL("svg/", root), { recursive: true, force: true });
 await mkdir(new URL("svg/", root), { recursive: true });
@@ -206,4 +237,11 @@ for (const [i, { topic, g }] of tips.entries())
   R.push(`<details><summary><code>/tip ${topic}</code></summary>\n\n${link(g.link, pic(`tip-${i}`, g.title))}\n\n</details>`);
 R.push("", `<sub>New question every day. Built by a scheduled GitHub Action from <a href="https://turboai.dev">TurboAI.dev</a> posts. No tracking, nothing to sign in to.</sub>`, "");
 await writeFile(new URL("README.md", root), R.join("\n"));
+if (process.env.LAB) {
+  await mkdir(new URL("lab/", root), { recursive: true });
+  const P = (n) => pic(n, n).replaceAll('srcset="svg/', 'srcset="../svg/').replace('src="svg/', 'src="../svg/');
+  const md = ["## A: one window", "", block(link("https://turboai.dev", P("labA"))), "", "## B: seamless rows (each row its own link)", "",
+    block(...globalThis.__lab.map((rw) => link(rw.href || "https://turboai.dev", P(rw.name))))];
+  await writeFile(new URL("lab/compare.md", root), md.join("\n"));
+}
 console.log(`built README.md + ${out.size * 4 + cards.size * 2} svgs (question: ${q.harness})`);

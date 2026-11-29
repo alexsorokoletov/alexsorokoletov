@@ -1,0 +1,17 @@
+## A: one window
+
+<p>
+<a href="https://turboai.dev"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../svg/labA-narrow-dark.svg"><source media="(max-width: 600px)" srcset="../svg/labA-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../svg/labA-wide-dark.svg"><img src="../svg/labA-wide-light.svg" alt="labA" width="680"></picture></a>
+</p>
+
+## B: seamless rows (each row its own link)
+
+<p>
+<a href="https://turboai.dev"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../svg/labB-h-narrow-dark.svg"><source media="(max-width: 600px)" srcset="../svg/labB-h-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../svg/labB-h-wide-dark.svg"><img src="../svg/labB-h-wide-light.svg" alt="labB-h" width="680"></picture></a><br>
+<a href="https://turboai.dev/trackers"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../svg/labB-trackers-narrow-dark.svg"><source media="(max-width: 600px)" srcset="../svg/labB-trackers-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../svg/labB-trackers-wide-dark.svg"><img src="../svg/labB-trackers-wide-light.svg" alt="labB-trackers" width="680"></picture></a><br>
+<a href="https://turboai.dev/harness"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../svg/labB-harness-narrow-dark.svg"><source media="(max-width: 600px)" srcset="../svg/labB-harness-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../svg/labB-harness-wide-dark.svg"><img src="../svg/labB-harness-wide-light.svg" alt="labB-harness" width="680"></picture></a><br>
+<a href="https://turboai.dev/docs"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../svg/labB-docs-narrow-dark.svg"><source media="(max-width: 600px)" srcset="../svg/labB-docs-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../svg/labB-docs-wide-dark.svg"><img src="../svg/labB-docs-wide-light.svg" alt="labB-docs" width="680"></picture></a><br>
+<a href="https://turboai.dev/blog/claude-code-held-message-always-deliver-guide"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../svg/labB-w0-narrow-dark.svg"><source media="(max-width: 600px)" srcset="../svg/labB-w0-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../svg/labB-w0-wide-dark.svg"><img src="../svg/labB-w0-wide-light.svg" alt="labB-w0" width="680"></picture></a><br>
+<a href="https://turboai.dev/blog/claude-code-mcp-skills-guide"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../svg/labB-w1-narrow-dark.svg"><source media="(max-width: 600px)" srcset="../svg/labB-w1-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../svg/labB-w1-wide-dark.svg"><img src="../svg/labB-w1-wide-light.svg" alt="labB-w1" width="680"></picture></a><br>
+<a href="https://turboai.dev/blog/claude-code-subagent-limits-guide"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../svg/labB-w2-narrow-dark.svg"><source media="(max-width: 600px)" srcset="../svg/labB-w2-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="../svg/labB-w2-wide-dark.svg"><img src="../svg/labB-w2-wide-light.svg" alt="labB-w2" width="680"></picture></a>
+</p>
