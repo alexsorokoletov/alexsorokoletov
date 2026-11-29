@@ -45,6 +45,8 @@ async function panel({ lines, L, c, dots = false, label, extraCss = "" }) {
     const fs = ln.fs || L.fs;
     y += (ln.gap || 0) + Math.round(fs * 1.55);
     let x = PAD + (ln.indent || 0) * fs * 0.6;
+    const chars = ln.segs.reduce((n, sg) => n + [...sg.t].length, 0);
+    if (x + chars * fs * 0.6 > L.w - 12) throw new Error(`text overflows ${L.w}px panel: "${ln.segs.map((sg) => sg.t).join("")}"`);
     const spans = ln.segs.map((s) => `<tspan fill="${c[s.c]}"${s.w !== 400 ? ` font-weight="${s.w}"` : ""}>${xml(s.t)}</tspan>`).join("");
     els.push(`<text${ln.cls ? ` class="${ln.cls}"` : ""}${ln.style ? ` style="${ln.style}"` : ""} x="${x}" y="${y}" font-size="${fs}" xml:space="preserve">${spans}</text>`);
   }
@@ -95,7 +97,10 @@ await make("hero", (L, c) => {
 });
 
 const header = (name, cmd, note = "") =>
-  make(name, (L, c) => panel({ lines: [{ segs: [seg("$ ", "prompt", 800), seg(cmd, "fg", 800), seg(note ? "  " + note : "", "dim")] }], L, c, label: `$ ${cmd}` }));
+  make(name, (L, c) => {
+    const fits = 2 + cmd.length + 2 + note.length <= cols(L);
+    return panel({ lines: [{ segs: [seg("$ ", "prompt", 800), seg(cmd, "fg", 800), seg(note && fits ? "  " + note : "", "dim")] }], L, c, label: `$ ${cmd}` });
+  });
 
 await header("h-shipped", "ls ~/shipped");
 await header("h-turboai", "turboai --help", "AI coding CLIs, tracked");
@@ -114,13 +119,18 @@ for (const [i, n] of now.entries())
   await make(`now-${i}`, (L, c) => panel({ lines: kv(n.repo, `${n.date.slice(5)} · ${n.description}`, L, { keyW: 13, textColor: "dim" }), L, c, label: `${n.repo}: ${n.description}` }));
 
 await make("career", (L, c) =>
-  panel({ lines: profile.career.map(([y, t]) => ({ segs: [seg("* ", "prompt"), seg(y + "  ", "key", 800), seg(t)] })), L, c, label: profile.career.map((r) => r.join(" ")).join(". ") })
+  panel({
+    lines: profile.career.flatMap(([y, t]) =>
+      wrap(t, cols(L) - 8).map((part, i) => (i ? { indent: 8, segs: [seg(part)] } : { segs: [seg("* ", "prompt"), seg(y + "  ", "key", 800), seg(part)] }))
+    ),
+    L, c, label: profile.career.map((r) => r.join(" ")).join(". "),
+  })
 );
 
 const q = pickQuestion(turbo.bank, today);
 await make("quiz", (L, c) =>
   panel({
-    lines: [{ segs: [seg("Which coding agent shipped this release?", "fg", 800)] }, ...wrap(`“${q.clue}”`, cols(L)).map((t, i) => ({ gap: i ? 0 : 4, segs: [seg(t, "dim")] }))],
+    lines: [...wrap("Which coding agent shipped this release?", cols(L)).map((t) => ({ segs: [seg(t, "fg", 800)] })), ...wrap(`“${q.clue}”`, cols(L)).map((t, i) => ({ gap: i ? 0 : 4, segs: [seg(t, "dim")] }))],
     L, c, label: `Which coding agent shipped this release? ${q.clue}`,
   })
 );
