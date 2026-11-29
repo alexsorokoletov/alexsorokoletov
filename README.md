@@ -51,12 +51,8 @@
 
 [`Claude Code`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qb32882%20Claude%20Code&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Codex CLI`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qb32882%20Codex%20CLI&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Gemini CLI`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qb32882%20Gemini%20CLI&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`OpenCode`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qb32882%20OpenCode&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`Amp`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=quiz%3A%20qb32882%20Amp&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.)
 
-<sub>top players: @alexsorokoletov 1</sub>
-
 **Ask for a tip** (a bot replies with a TurboAI.dev guide)
 
 [`/tip subagents`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=tip%3A%20subagents&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`/tip goal`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=tip%3A%20goal&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`/tip mcp skills`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=tip%3A%20mcp%20skills&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`/tip codex plan`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=tip%3A%20codex%20plan&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.) · [`/tip opencode install`](https://github.com/alexsorokoletov/alexsorokoletov/issues/new?title=tip%3A%20opencode%20install&body=Press%20%22Create%22.%20A%20bot%20replies%20in%20about%20a%20minute.)
-
-<sub>last tips served: [subagents](https://www.turboai.dev/blog/claude-code-subagent-limits-guide) · [goal](https://www.turboai.dev/blog/claude-code-goal-command-guide)</sub>
 
 <sub>Picking an answer opens a GitHub issue with the title filled in. A GitHub Action replies and closes it. Source: <code>scripts/</code>.</sub>

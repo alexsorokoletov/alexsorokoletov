@@ -1,24 +1,10 @@
 {
  "quiz": {
   "current": "qb32882",
-  "scores": {
-   "alexsorokoletov": 1
-  },
-  "answered": {
-   "qd60a8e:alexsorokoletov": true,
-   "q2c3288:alexsorokoletov": true
-  }
+  "scores": {},
+  "answered": {}
  },
- "tips": [
-  {
-   "topic": "subagents",
-   "link": "https://www.turboai.dev/blog/claude-code-subagent-limits-guide"
-  },
-  {
-   "topic": "goal",
-   "link": "https://www.turboai.dev/blog/claude-code-goal-command-guide"
-  }
- ],
+ "tips": [],
  "now": [
   {
    "repo": "bopbop",
